@@ -1,0 +1,3831 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InovarSul Transportes e Armazenagem | Logística Sul-Sudeste</title>
+<meta name="description" content="InovarSul Transportes: fretes, transporte dedicado e armazenagem no Sul e Sudeste. Frota própria, rastreamento 24h e CD em Imbituba/SC. Peça sua cotação.">
+<meta name="keywords" content="transportadora Imbituba, frete SC SP, transporte de cargas Santa Catarina, armazenagem Imbituba, logística Sul Sudeste, carga fracionada, transporte dedicado, rastreamento de carga, frete rodoviário, InovarSul">
+<meta name="robots" content="index, follow">
+<meta name="author" content="InovarSul Transportes e Armazenagem">
+<meta name="geo.region" content="BR-SC">
+<meta name="geo.placename" content="Imbituba, Santa Catarina">
+<meta name="geo.position" content="-28.162573;-48.694004">
+<meta name="ICBM" content="-28.162573, -48.694004">
+<link rel="canonical" href="https://www.inovarsul.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.inovarsul.com.br/">
+<meta property="og:title" content="InovarSul Transportes e Armazenagem | Fretes Sul-Sudeste">
+<meta property="og:description" content="Fretes, transporte dedicado e armazenagem com frota própria e rastreamento 24h. Cobertura em 7 estados do Sul e Sudeste, com retorno no mesmo dia útil.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="InovarSul Transportes e Armazenagem">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="InovarSul Transportes e Armazenagem | Fretes Sul-Sudeste">
+<meta name="twitter:description" content="Fretes, transporte dedicado e armazenagem com frota própria e rastreamento 24h. Cobertura em 7 estados do Sul e Sudeste, com retorno no mesmo dia útil.">
+<meta name="twitter:image" content="https://www.inovarsul.com.br/Imagens/Logo_p001.webp">
+<meta property="og:image" content="https://www.inovarsul.com.br/Imagens/Logo_p001.webp">
+<meta property="og:image:alt" content="InovarSul Transportes e Armazenagem">
+<meta name="theme-color" content="#4E140D">
+<link rel="icon" type="image/png" href="Imagens/PrincipalSimbolo.png">
+<link rel="apple-touch-icon" href="Imagens/PrincipalSimbolo.png">
+<link rel="preload" as="image" href="Imagens/SaidaDeCaminhao.webp" fetchpriority="high">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        inova: { wine: '#4E140D', 'wine-light': '#6B1C14', yellow: '#FFCA27', 'yellow-dark': '#E0B020' }
+      },
+      fontFamily: { display: ['"Barlow Condensed"', 'sans-serif'], body: ['Inter', 'sans-serif'] }
+    }
+  }
+}
+</script>
+
+<style>
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { overflow-x: hidden; }
+
+/* ============================================================
+   SKIP LINK
+   ============================================================ */
+.skip-link {
+  position: fixed; top: -100%; left: 1rem; z-index: 10000;
+  padding: 0.8rem 1.4rem;
+  background: #FFCA27; color: #4E140D;
+  font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.85rem;
+  border-radius: 6px; text-decoration: none;
+  transition: top 0.25s ease;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ============================================================
+   SECTION UTILITIES
+   ============================================================ */
+.section-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 0.85rem; letter-spacing: 0.18em;
+  color: #FFCA27; text-transform: uppercase;
+  display: flex; align-items: center; gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+.section-label::before {
+  content: ''; width: 24px; height: 2px; background: #FFCA27; flex-shrink: 0;
+}
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800; font-size: clamp(2rem, 5vw, 3.5rem);
+  text-transform: uppercase; line-height: 1.05;
+  color: #4E140D; margin-bottom: 1rem;
+}
+.section-title-light { color: #fff; }
+.section-subtitle {
+  font-size: 1.05rem; line-height: 1.7; color: #6b5a58;
+  max-width: 600px;
+}
+.section-subtitle-light { color: rgba(255,255,255,0.7); }
+.title-accent { color: #FFCA27; }
+
+/* ============================================================
+   SIGNATURE: "PLACA" PATTERN
+   ============================================================ */
+.signature-placa {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: #4E140D; border: 2px solid #fff;
+  border-radius: 6px; padding: 0.35rem 0.7rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 0.75rem;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  color: #fff; line-height: 1.2;
+}
+.signature-placa .placa-tag {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.55rem; font-weight: 600;
+  background: #FFCA27; color: #4E140D;
+  padding: 0.1rem 0.35rem; border-radius: 2px;
+  letter-spacing: 0.03em;
+}
+.signature-placa .placa-highlight { color: #FFCA27; }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+#header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  /* Vidro vinho translúcido: o conteúdo atrás aparece desfocado, mantendo a marca */
+  background: linear-gradient(180deg, rgba(78,20,13,0.9) 0%, rgba(78,20,13,0.82) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4) contrast(1.06);
+  backdrop-filter: blur(14px) saturate(1.4) contrast(1.06);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 4px 24px rgba(78,20,13,0.15);
+  transition: background 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+  padding: 0 1.25rem;
+}
+#header.scrolled {
+  /* Mais firme durante o scroll, sem perder o vidro */
+  background: linear-gradient(180deg, rgba(78,20,13,0.95) 0%, rgba(78,20,13,0.88) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 32px rgba(78,20,13,0.35);
+  border-bottom-color: rgba(255,202,39,0.16);
+}
+/* Fallback elegante: navegadores sem backdrop-filter usam vinho mais opaco */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #header {
+    background: linear-gradient(180deg, rgba(78,20,13,0.97) 0%, rgba(78,20,13,0.94) 100%);
+  }
+  #header.scrolled {
+    background: linear-gradient(180deg, rgba(78,20,13,0.99) 0%, rgba(78,20,13,0.97) 100%);
+  }
+}
+.header-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+@media (min-width: 1024px) { .header-inner { height: 72px; } }
+
+/* Logo */
+.logo {
+  display: flex; align-items: center; gap: 0.5rem;
+  text-decoration: none; flex-shrink: 0;
+}
+.logo-img {
+  height: 28px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(78,20,13,0.5));
+  transition: filter 0.35s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.logo:hover .logo-img {
+  filter: brightness(1.12) drop-shadow(0 0 10px rgba(255,202,39,0.3));
+  transform: scale(1.04);
+}
+@media (min-width: 640px) {
+  .logo-img { height: 32px; }
+}
+@media (min-width: 1024px) {
+  .logo-img { height: 34px; }
+}
+
+/* Selo do símbolo junto à logo (header) */
+.logo-seal-img {
+  width: 36px;
+  height: 36px;
+  display: block;
+  flex-shrink: 0;
+  border-radius: 50%;
+  padding: 4px;
+  background: rgba(255,202,39,0.12);
+  border: 1px solid rgba(255,202,39,0.4);
+  box-shadow: 0 0 12px rgba(255,202,39,0.15);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.logo:hover .logo-seal-img {
+  transform: scale(1.06) rotate(4deg);
+  box-shadow: 0 0 18px rgba(255,202,39,0.35);
+  border-color: rgba(255,202,39,0.7);
+}
+@media (min-width: 640px) {
+  .logo-seal-img { width: 40px; height: 40px; padding: 5px; }
+}
+
+/* Desktop Nav */
+.nav-desktop { display: none; align-items: center; gap: 0.25rem; }
+@media (min-width: 1024px) { .nav-desktop { display: flex; } }
+
+.nav-link {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600; font-size: 0.82rem;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(255,255,255,0.8);
+  padding: 0.4rem 0.7rem; border-radius: 6px;
+  text-decoration: none; position: relative;
+  transition: color 0.2s;
+}
+.nav-link::after {
+  content: ''; position: absolute; bottom: 2px; left: 0.7rem; right: 0.7rem;
+  height: 2px; background: #FFCA27;
+  transform: scaleX(0); transition: transform 0.25s ease;
+}
+.nav-link:hover { color: #fff; }
+.nav-link:hover::after { transform: scaleX(1); }
+.nav-link.active { color: #FFCA27; }
+.nav-link.active::after { transform: scaleX(1); }
+
+.btn-header-cta {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 0.82rem; letter-spacing: 0.06em;
+  text-transform: uppercase; text-decoration: none;
+  background: #FFCA27; color: #4E140D;
+  padding: 0.5rem 1.2rem; border-radius: 8px;
+  transition: all 0.25s;
+}
+.btn-header-cta:hover {
+  background: #fff; transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(255,202,39,0.35);
+}
+
+/* Hamburger */
+.hamburger {
+  display: flex; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer;
+  padding: 10px; border-radius: 6px;
+  transition: background 0.2s;
+  min-width: 44px; min-height: 44px;
+  align-items: center; justify-content: center;
+}
+a, button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+@media (min-width: 1024px) { .hamburger { display: none; } }
+.hamburger:hover { background: rgba(255,255,255,0.1); }
+.hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: #fff; border-radius: 2px;
+  transition: all 0.3s;
+}
+.hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile Menu — off-canvas premium (app-like) */
+.mobile-menu {
+  position: fixed; top: 64px; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(180deg, rgba(78,20,13,0.985) 0%, rgba(55,14,9,0.99) 100%);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  z-index: 999;
+  display: flex; flex-direction: column;
+  padding: 1.5rem 1.5rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0.4s;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.mobile-menu.open {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.mobile-menu-links {
+  display: flex; flex-direction: column;
+  gap: 0.35rem;
+}
+.mobile-menu .nav-link {
+  display: flex; align-items: center; gap: 1rem;
+  font-size: 1.12rem; padding: 0.85rem 1.1rem;
+  width: 100%; text-align: left;
+  color: rgba(255,255,255,0.85);
+  border-radius: 12px;
+  min-height: 52px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.mobile-menu .nav-link i {
+  width: 22px; text-align: center;
+  color: #FFCA27; font-size: 1.05rem; flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+.mobile-menu .nav-link:hover,
+.mobile-menu .nav-link:focus-visible,
+.mobile-menu .nav-link:active {
+  background: rgba(255,202,39,0.1);
+  color: #fff;
+}
+.mobile-menu .nav-link:hover i,
+.mobile-menu .nav-link:active i { transform: translateX(3px); }
+.mobile-menu .nav-link::after { display: none; }
+.mobile-menu .nav-link.active {
+  color: #FFCA27; background: rgba(255,202,39,0.08);
+}
+.mobile-menu .btn-header-cta {
+  margin-top: 1.25rem; width: 100%; justify-content: center;
+  padding: 0.9rem; font-size: 1rem;
+  min-height: 52px;
+}
+
+.mobile-menu-contact {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex; flex-direction: column;
+  gap: 0.35rem;
+}
+.mobile-menu-contact a {
+  display: flex; align-items: center; gap: 1rem;
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 0.55rem 0.2rem;
+  min-height: 44px;
+  transition: color 0.25s ease;
+}
+.mobile-menu-contact a i {
+  width: 22px; text-align: center;
+  color: #FFCA27; flex-shrink: 0;
+}
+.mobile-menu-contact a:hover { color: #fff; }
+
+/* Entrada em stagger dos itens do menu */
+.mobile-menu .mobile-menu-links .nav-link,
+.mobile-menu .btn-header-cta,
+.mobile-menu .mobile-menu-contact {
+  opacity: 0;
+  transform: translateX(26px);
+}
+.mobile-menu.open .mobile-menu-links .nav-link,
+.mobile-menu.open .btn-header-cta,
+.mobile-menu.open .mobile-menu-contact {
+  animation: menuItemIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.mobile-menu.open .mobile-menu-links .nav-link:nth-child(1) { animation-delay: 0.06s; }
+.mobile-menu.open .mobile-menu-links .nav-link:nth-child(2) { animation-delay: 0.11s; }
+.mobile-menu.open .mobile-menu-links .nav-link:nth-child(3) { animation-delay: 0.16s; }
+.mobile-menu.open .mobile-menu-links .nav-link:nth-child(4) { animation-delay: 0.21s; }
+.mobile-menu.open .mobile-menu-links .nav-link:nth-child(5) { animation-delay: 0.26s; }
+.mobile-menu.open .mobile-menu-links .nav-link:nth-child(6) { animation-delay: 0.31s; }
+.mobile-menu.open .btn-header-cta { animation-delay: 0.36s; }
+.mobile-menu.open .mobile-menu-contact { animation-delay: 0.42s; }
+@keyframes menuItemIn {
+  from { opacity: 0; transform: translateX(26px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  min-height: 100dvh;
+  display: flex; align-items: center;
+  background: linear-gradient(165deg, #4E140D 0%, #6B1C14 40%, #4E140D 100%);
+  position: relative; overflow: hidden;
+  padding: 6rem 1.25rem 1.5rem;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 40%, rgba(255,202,39,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 80% 60%, rgba(255,255,255,0.03) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero-pattern {
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Hero decorative background image */
+.hero-bg-img-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+  filter: brightness(1.14) saturate(1.18) contrast(1.03);
+  transform: scale(1.08);
+  transition: opacity 0.3s ease, filter 0.3s ease, transform 8s ease;
+}
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(78,20,13,0.8) 0%, rgba(78,20,13,0.52) 36%, rgba(78,20,13,0.2) 66%, rgba(78,20,13,0.06) 100%),
+    linear-gradient(0deg, rgba(78,20,13,0.4) 0%, rgba(78,20,13,0) 32%);
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+/* Hero hover — imagem mais viva, overlay mais leve, textos com glow sutil */
+.hero:hover .hero-bg-img {
+  opacity: 0.38;
+  filter: brightness(1.25) saturate(1.3);
+}
+.hero:hover .hero-bg-overlay { opacity: 0.82; }
+
+/* Animated lane lines (inovarsul_9 inspiração) */
+.hero-lane {
+  position: absolute; left: 0; right: 0; height: 5px;
+  background-image: repeating-linear-gradient(90deg, #FFCA27 0px 46px, transparent 46px 82px);
+  opacity: 0.38; pointer-events: none;
+}
+.hero-lane-1 { top: 36%; animation: laneDrive 5.5s linear infinite; }
+.hero-lane-2 { top: 64%; animation: laneDrive 4.2s linear infinite reverse; opacity: 0.16; }
+@keyframes laneDrive {
+  from { background-position-x: 0; }
+  to { background-position-x: -820px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-lane { animation: none !important; }
+}
+
+/* Marca d'água do símbolo na Hero (discreto) */
+.hero-symbol-mark {
+  position: absolute;
+  right: 3%;
+  bottom: 5%;
+  width: clamp(120px, 16vw, 210px);
+  height: auto;
+  opacity: 0.055;
+  z-index: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 30px rgba(255,202,39,0.25));
+  animation: symbolDrift 9s ease-in-out infinite;
+}
+@keyframes symbolDrift {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.05; }
+  50% { transform: translateY(-12px) rotate(2deg); opacity: 0.08; }
+}
+
+.hero-road-line {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: repeating-linear-gradient(90deg, #FFCA27 0px, #FFCA27 30px, transparent 30px, transparent 60px);
+  opacity: 0.25;
+  animation: roadScroll 2s linear infinite;
+}
+@keyframes roadScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-60px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-road-line, .hero-lane { animation: none !important; }
+}
+
+.hero-grid {
+  display: grid; gap: 2.5rem; align-items: center;
+  position: relative; z-index: 1;
+  max-width: 1200px; margin: 0 auto; width: 100%;
+}
+@media (min-width: 768px) { .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 3rem; } }
+
+.hero-tag {
+  display: inline-flex; align-items: center;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600; font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: #FFCA27;
+  background: rgba(255,202,39,0.1);
+  padding: 0.4rem 0.9rem; border-radius: 4px;
+  margin-bottom: 1.25rem;
+}
+
+.hero h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900; font-size: clamp(2.5rem, 7vw, 4.8rem);
+  text-transform: uppercase; line-height: 1.0; color: #fff;
+  margin-bottom: 1.25rem;
+  text-shadow: 0 2px 20px rgba(78,20,13,0.55);
+  transition: text-shadow 0.3s ease;
+}
+.hero h1 .highlight { color: #FFCA27; }
+.hero:hover h1 {
+  text-shadow: 0 2px 20px rgba(78,20,13,0.55), 0 0 32px rgba(255,202,39,0.18);
+}
+.hero:hover h1 .highlight {
+  text-shadow: 0 0 20px rgba(255,202,39,0.4);
+}
+.hero-text {
+  font-size: 1.08rem; line-height: 1.7; color: rgba(255,255,255,0.7);
+  margin-bottom: 2rem; max-width: 520px;
+  text-shadow: 0 1px 14px rgba(78,20,13,0.65);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+.hero:hover .hero-text {
+  color: rgba(255,255,255,0.85);
+  text-shadow: 0 1px 14px rgba(78,20,13,0.65), 0 0 20px rgba(255,202,39,0.12);
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+.btn-primary, .btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 0.95rem; letter-spacing: 0.06em;
+  text-transform: uppercase; text-decoration: none;
+  padding: 0.85rem 2rem; border-radius: 10px;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: pointer; border: none;
+  position: relative; overflow: hidden;
+  will-change: transform;
+}
+.btn-primary {
+  background: #FFCA27; color: #4E140D;
+  box-shadow: 0 4px 14px rgba(255,202,39,0.25);
+}
+.btn-primary:hover {
+  background: #fff; transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(255,202,39,0.35), 0 4px 12px rgba(0,0,0,0.2);
+  filter: brightness(1.06);
+}
+.btn-primary:active { transform: translateY(-1px); }
+.btn-primary::before {
+  content: ''; position: absolute; top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s ease;
+}
+.btn-primary:hover::before { left: 100%; }
+.btn-secondary {
+  color: #fff; background: transparent;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+.btn-secondary:hover {
+  border-color: #FFCA27; color: #FFCA27; transform: translateY(-3px);
+  background: rgba(255,202,39,0.08);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+}
+.btn-secondary:active { transform: translateY(-1px); }
+
+/* ============================================================
+   HERO COVER PANEL — unified premium coverage component
+   ============================================================ */
+.hero-cover-panel {
+  background: linear-gradient(160deg, #6B1C14 0%, #4E140D 100%);
+  border: 2px solid rgba(255,202,39,0.2);
+  border-radius: 16px;
+  padding: 1.75rem 1.5rem;
+  position: relative;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-cover-panel:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 56px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+  border-color: rgba(255,202,39,0.35);
+}
+
+/* Route Seal */
+.hero-cover-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #FFCA27;
+  color: #4E140D;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border-radius: 4px;
+  margin-bottom: 0.6rem;
+  transition: transform 0.25s;
+}
+.hero-cover-panel:hover .hero-cover-seal {
+  transform: scale(1.04);
+}
+
+/* State Coverage Grid — siglas */
+.hero-cover-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+}
+.hero-cover-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 0.6rem 0.1rem;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: default;
+}
+.hero-cover-state:hover {
+  background: rgba(255,202,39,0.14);
+  border-color: rgba(255,202,39,0.3);
+  transform: translateY(-2px) scale(1.05);
+}
+.hero-cover-uf {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: #FFCA27;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+/* Prominent Metric — destaque principal do card */
+.hero-cover-metric {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Metric seal — destaque discreto do 98,4% */
+.hero-cover-badge {
+  position: absolute;
+  top: -0.35rem;
+  right: -0.35rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: #FFCA27;
+  color: #4E140D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 14px rgba(255,202,39,0.35);
+  animation: badgePulse 3.2s ease-in-out infinite;
+}
+@keyframes badgePulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 4px 14px rgba(255,202,39,0.35); }
+  50% { transform: scale(1.07); box-shadow: 0 6px 20px rgba(255,202,39,0.55); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-cover-badge { animation: none; }
+}
+.hero-cover-metric-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.1rem;
+}
+.hero-cover-number {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 3rem;
+  color: #FFCA27;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 26px rgba(255,202,39,0.25);
+}
+.hero-cover-percent {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: rgba(255,202,39,0.7);
+  line-height: 1;
+}
+.hero-cover-metric-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.75);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+}
+
+
+
+/* Footer */
+.hero-cover-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.05em;
+}
+.hero-cover-footer i {
+  color: #FFCA27;
+  font-size: 0.6rem;
+}
+
+/* Responsive: mobile collapse */
+@media (max-width: 768px) {
+  .hero-cover-panel {
+    padding: 1.5rem 1.2rem;
+  }
+  .hero-cover-grid {
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.35rem;
+  }
+  .hero-cover-state {
+    padding: 0.5rem 0.1rem;
+  }
+  .hero-cover-uf {
+    font-size: 1rem;
+  }
+  .hero-cover-number {
+    font-size: 2.4rem;
+  }.hero-cover-metric-label {
+  font-size: 0.7rem;
+}
+}
+@media (max-width: 480px) {
+  .hero-cover-panel {
+    padding: 1.2rem 0.75rem;
+  }
+  .hero-cover-grid {
+    gap: 0.3rem;
+  }
+  .hero-cover-state {
+    padding: 0.45rem 0.1rem;
+  }
+  .hero-cover-uf {
+    font-size: 0.9rem;
+  }
+  .hero-cover-number {
+    font-size: 2rem;
+  }
+}
+
+/* Tiny screens: siglas compactas em linha única */
+@media (max-width: 400px) {
+  .hero-cover-state {
+    padding: 0.4rem 0.08rem;
+  }
+  .hero-cover-uf {
+    font-size: 0.82rem;
+  }
+}
+
+/* ============================================================
+   BUTTONS GENERIC
+   ============================================================ */
+.btn-whatsapp {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: #25D366; color: #fff;
+  padding: 0.85rem 2rem; border-radius: 10px;
+  text-decoration: none; font-weight: 600; font-size: 0.95rem;
+  transition: all 0.25s;
+}
+.btn-whatsapp:hover { background: #1ebe5a; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(37,211,102,0.3); }
+
+/* ============================================================
+   SERVICES
+   ============================================================ */
+.services-grid {
+  display: grid; gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+@media (min-width: 640px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .services-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.service-card {
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 16px; padding: 2rem 1.75rem;
+  transition: all 0.35s ease;
+  position: relative; overflow: hidden;
+}
+.service-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px; background: #FFCA27;
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.service-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(78,20,13,0.1); border-color: transparent; }
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-icon {
+  width: 52px; height: 52px; border-radius: 12px;
+  background: rgba(78,20,13,0.06); color: #4E140D;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; margin-bottom: 1.25rem;
+  transition: all 0.3s;
+}
+.service-card:hover .service-icon { background: #4E140D; color: #FFCA27; }
+
+.service-card h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 1.2rem;
+  text-transform: uppercase; color: #4E140D;
+  margin-bottom: 0.5rem;
+}
+.service-card p { font-size: 0.9rem; line-height: 1.65; color: #6b5a58; }
+
+/* Marca d'água do símbolo nos cards de serviço (extremamente sutil) */
+.service-card::after {
+  content: '';
+  position: absolute;
+  right: -14px;
+  bottom: -14px;
+  width: 92px;
+  height: 92px;
+  background: url('Imagens/PrincipalSimbolo.png') center / contain no-repeat;
+  opacity: 0.04;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.service-card:hover::after {
+  opacity: 0.09;
+  transform: translate(-6px, -6px) rotate(4deg);
+}
+
+/* ============================================================
+   COVERAGE
+   ============================================================ */
+.coverage-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+.coverage-grid .state-card {
+  flex: 1 1 100%;
+  max-width: 540px;
+}
+@media (min-width: 640px) {
+  .coverage-grid .state-card {
+    flex: 0 1 calc((100% - 1.25rem) / 2);
+    max-width: none;
+  }
+}
+@media (min-width: 1024px) {
+  .coverage-grid .state-card {
+    flex: 0 1 calc((100% - 2 * 1.25rem) / 3);
+  }
+}
+@media (min-width: 1280px) {
+  .coverage-grid .state-card {
+    flex: 0 1 calc((100% - 3 * 1.25rem) / 4);
+  }
+}
+
+.state-card {
+  background: #fff; border: 1px solid #f0f0f0;
+  border-radius: 16px; overflow: hidden;
+  transition: all 0.35s;
+}
+.state-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(78,20,13,0.1); }
+
+.state-header {
+  background: #4E140D; padding: 1rem 1.25rem;
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.state-uf {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900; font-size: 1.6rem;
+  color: #FFCA27; line-height: 1;
+}
+.state-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 1rem;
+  text-transform: uppercase; color: #fff; letter-spacing: 0.04em;
+}
+.state-base { font-size: 0.7rem; color: rgba(255,255,255,0.55); font-family: 'Inter', sans-serif; }
+
+.state-body { padding: 0.75rem 1.25rem 1rem; }
+.state-city {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid #f5f0ee;
+  font-size: 0.85rem;
+}
+.state-city:last-of-type { border-bottom: none; }
+.state-city-name { color: #5a4a48; }
+.state-city-time {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 0.8rem;
+  color: #FFCA27; letter-spacing: 0.03em;
+  background: rgba(255,202,39,0.1);
+  padding: 0.1rem 0.5rem; border-radius: 4px;
+}
+
+/* ============================================================
+   HOW IT WORKS
+   ============================================================ */
+.steps-grid {
+  display: grid; gap: 1.5rem;
+  margin-top: 2.5rem; position: relative;
+}
+@media (min-width: 640px) { .steps-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .steps-grid { grid-template-columns: repeat(4, 1fr); } }
+
+@media (min-width: 1024px) {
+  .steps-grid::before {
+    content: ''; position: absolute;
+    top: 3rem; left: 3rem; right: 3rem;
+    height: 2px;
+    background: linear-gradient(90deg, #FFCA27 0%, rgba(78,20,13,0.2) 50%, #FFCA27 100%);
+    z-index: 0;
+  }
+}
+
+.step-card {
+  position: relative; z-index: 1;
+  background: #fff; border: 1px solid #f0f0f0;
+  border-radius: 16px; padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.35s;
+}
+.step-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(78,20,13,0.08); }
+
+.step-number {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: #4E140D; color: #FFCA27;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900; font-size: 1.3rem;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1rem;
+  transition: all 0.3s;
+}
+.step-card:hover .step-number { background: #FFCA27; color: #4E140D; }
+
+.step-card h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 1.15rem;
+  text-transform: uppercase; color: #4E140D;
+  margin-bottom: 0.4rem;
+}
+.step-card p { font-size: 0.88rem; line-height: 1.6; color: #6b5a58; }
+
+/* ============================================================
+   FLEET & WAREHOUSE
+   ============================================================ */
+.fleet-stats {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 1rem; margin-bottom: 2.5rem;
+}
+@media (min-width: 768px) { .fleet-stats { grid-template-columns: repeat(4, 1fr); } }
+
+.fleet-context {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.65);
+  margin: -1.25rem 0 2.5rem;
+}
+.fleet-context i { color: #FFCA27; }
+
+.fleet-stat {
+  text-align: center; padding: 1.25rem 1rem;
+}
+.fleet-stat-value {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900; font-size: 2.2rem;
+  color: #FFCA27; line-height: 1;
+}
+.fleet-stat-label {
+  font-size: 0.78rem; color: rgba(255,255,255,0.6);
+  text-transform: uppercase; letter-spacing: 0.06em;
+  margin-top: 0.3rem;
+}
+
+.fleet-grid {
+  display: grid; gap: 1.5rem;
+}
+@media (min-width: 768px) { .fleet-grid { grid-template-columns: 1fr 1fr; } }
+
+.fleet-card {
+  border-radius: 16px; padding: 2rem 1.75rem;
+  position: relative; overflow: hidden;
+}
+/* Entrance animation for fleet cards — fade + slide-up + scale 0.97→1.00 */
+.fleet-card.reveal {
+  opacity: 0;
+  transform: translateY(28px) scale(0.97);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fleet-card.reveal.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.fleet-card-trucks,
+.fleet-card-warehouse {
+  background: linear-gradient(165deg, #4E140D 0%, #6B1C14 100%);
+}
+
+.fleet-card-img-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  z-index: 0;
+}
+.fleet-card-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+  filter: brightness(1.04) saturate(1.05);
+  transform: scale(1.02);
+}
+.fleet-card-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(78,20,13,0.45) 0%, rgba(78,20,13,0.65) 100%);
+  opacity: 1;
+  pointer-events: none;
+}
+
+.fleet-card-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: rgba(255,202,39,0.15); color: #FFCA27;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.25rem; margin-bottom: 1rem;
+  position: relative; z-index: 1;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.35s ease;
+}
+.fleet-card:hover .fleet-card-icon {
+  transform: translateY(-3px) scale(1.08) rotate(3deg);
+  box-shadow: 0 8px 22px rgba(78,20,13,0.35), 0 0 18px rgba(255,202,39,0.15);
+}
+/* Texto acima do overlay da imagem — garante que o hover não seja abafado */
+.fleet-card h3,
+.fleet-card p,
+.fleet-features {
+  position: relative; z-index: 1;
+}
+.fleet-card h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 1.3rem;
+  text-transform: uppercase; color: #fff;
+  margin-bottom: 0.75rem;
+  transition: color 0.4s ease-in-out, text-shadow 0.4s ease-in-out;
+  text-shadow: 0 2px 8px rgba(78,20,13,0.9);
+}
+.fleet-card:hover h3 {
+  color: #FFCA27;
+  text-shadow: 0 0 18px rgba(255,202,39,0.45), 0 2px 8px rgba(78,20,13,0.9);
+}
+.fleet-card p {
+  font-size: 0.9rem; line-height: 1.7;
+  color: rgba(255,255,255,0.78);
+  margin-bottom: 1.25rem;
+  filter: brightness(1) contrast(1);
+  transition: color 0.45s ease-in-out, text-shadow 0.45s ease-in-out, filter 0.45s ease-in-out;
+  text-shadow: 0 1px 6px rgba(78,20,13,0.85);
+}
+.fleet-card:hover p {
+  color: #FFFFFF;
+  filter: brightness(1.18) contrast(1.06);
+  text-shadow: 0 0 10px rgba(255,255,255,0.35), 0 2px 10px rgba(78,20,13,0.9);
+}
+
+.fleet-features { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.fleet-feature {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600; font-size: 0.72rem;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  color: #FFCA27;
+  background: rgba(255,202,39,0.1);
+  border: 1px solid rgba(255,202,39,0.15);
+  padding: 0.25rem 0.7rem; border-radius: 100px;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: default;
+}
+.fleet-feature:hover {
+  background: rgba(255,202,39,0.2);
+  border-color: rgba(255,202,39,0.4);
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 4px 12px rgba(255,202,39,0.15);
+}
+
+/* ============================================================
+   LOCATION
+   ============================================================ */
+.location-layout {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+@media (min-width: 1024px) {
+  .location-layout { grid-template-columns: 1.35fr 1fr; gap: 2rem; align-items: stretch; }
+}
+.location-bases {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* --- Base map cards (Leaflet — referência codigo-gerado.html) --- */
+.base-map-card {
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(78,20,13,0.06);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  display: flex;
+  flex-direction: column;
+}
+.base-map-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(78,20,13,0.14);
+  border-color: rgba(255,202,39,0.5);
+}
+.base-map-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.1rem 1.4rem;
+  background: linear-gradient(160deg, #4E140D 0%, #6B1C14 100%);
+}
+.base-map-badge {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: #FFCA27;
+  color: #4E140D;
+  padding: 0.28rem 0.65rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.base-map-card-head h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  color: #fff;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+.base-map-card-head p {
+  margin: 0;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.6);
+}
+.base-map-container {
+  position: relative;
+  height: 300px;
+  z-index: 0;
+}
+.base-map-container .leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: #e8e2df;
+  font-family: 'Inter', sans-serif;
+}
+.base-map-container .leaflet-container img {
+  max-width: none !important;
+}
+.base-map-stamp {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  z-index: 500;
+  background: #4E140D;
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.5rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.25);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  backdrop-filter: blur(4px);
+}
+.base-map-stamp i { color: #FFCA27; }
+.base-map-foot {
+  padding: 1.1rem 1.4rem;
+  border-top: 1px solid #f5f0ee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.base-map-address {
+  font-size: 0.85rem;
+  color: #6b5a58;
+  line-height: 1.55;
+}
+.base-map-address strong {
+  display: block;
+  color: #3d2a28;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.location-route-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: #FFCA27;
+  color: #4E140D;
+  padding: 0.65rem 1.2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.25s;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(255,202,39,0.3);
+}
+.location-route-btn i { transition: transform 0.25s ease; }
+.location-route-btn:hover {
+  background: #4E140D;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(78,20,13,0.2);
+}
+.location-route-btn:hover i { transform: translateX(3px); }
+
+/* --- Info panel --- */
+.location-panel {
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 18px;
+  padding: 1.75rem 1.6rem;
+  box-shadow: 0 8px 30px rgba(78,20,13,0.06);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.location-panel:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(78,20,13,0.12);
+}
+.location-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #f5f0ee;
+  margin-bottom: 0.4rem;
+}
+.location-panel-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(255,202,39,0.15);
+  color: #4E140D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, color 0.3s ease;
+}
+.location-panel:hover .location-panel-icon {
+  transform: scale(1.06) rotate(-4deg);
+  background: #4E140D;
+  color: #FFCA27;
+}
+.location-panel-title h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  color: #4E140D;
+  margin: 0;
+}
+.location-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.9rem;
+  border: 1px solid #f5f0ee;
+  border-radius: 12px;
+  transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+}
+.location-block:hover {
+  border-color: rgba(255,202,39,0.55);
+  background: rgba(255,202,39,0.05);
+  transform: translateX(3px);
+}
+.location-block-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(78,20,13,0.06);
+  color: #4E140D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+.location-block:hover .location-block-icon {
+  background: #FFCA27;
+  color: #4E140D;
+  transform: scale(1.05);
+}
+.location-block strong {
+  display: block;
+  color: #3d2a28;
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin-bottom: 0.2rem;
+}
+.location-block p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #6b5a58;
+  line-height: 1.55;
+}
+.location-panel-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e8e2df, transparent);
+}
+.location-cnpj {
+  font-size: 0.75rem;
+  color: #9a8a88;
+  letter-spacing: 0.04em;
+  text-align: center;
+  padding-top: 0.2rem;
+}
+
+/* --- Side column: panel + rota visual premium --- */
+.location-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Marca — composição premium com o símbolo oficial */
+.brand-panel {
+  flex: 1;
+  min-height: 320px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(255,202,39,0.22);
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 38%, rgba(255,202,39,0.09) 0%, transparent 62%),
+    linear-gradient(160deg, #4E140D 0%, #6B1C14 100%);
+  box-shadow: 0 8px 30px rgba(78,20,13,0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+}
+/* Símbolo gigante em marca d'água ao fundo */
+.brand-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('Imagens/PrincipalSimbolo.png') center / 62% auto no-repeat;
+  opacity: 0.06;
+  animation: brandBreathe 9s ease-in-out infinite;
+}
+.brand-panel-symbol {
+  width: 104px;
+  height: auto;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 0 18px rgba(255,202,39,0.45)) drop-shadow(0 8px 22px rgba(0,0,0,0.35));
+  animation: brandFloat 5.5s ease-in-out infinite;
+}
+.brand-panel-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+  margin: 0.4rem 0 0;
+}
+.brand-panel-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.76rem;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.04em;
+  position: relative;
+  z-index: 1;
+  max-width: 240px;
+  line-height: 1.6;
+  margin: 0.2rem 0 0;
+}
+@keyframes brandFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes brandBreathe {
+  0%, 100% { opacity: 0.05; transform: scale(1); }
+  50% { opacity: 0.1; transform: scale(1.05); }
+}
+/* Partículas discretas de luz */
+.brand-particles span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255,202,39,0.5);
+  animation: brandParticle 6s ease-in-out infinite;
+  opacity: 0;
+}
+.brand-particles span:nth-child(1) { left: 18%; top: 62%; animation-delay: 0s; }
+.brand-particles span:nth-child(2) { left: 30%; top: 40%; animation-delay: 1.2s; }
+.brand-particles span:nth-child(3) { left: 68%; top: 55%; animation-delay: 2.4s; }
+.brand-particles span:nth-child(4) { left: 82%; top: 38%; animation-delay: 3.6s; }
+.brand-particles span:nth-child(5) { left: 55%; top: 70%; animation-delay: 4.8s; }
+@keyframes brandParticle {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  25% { opacity: 0.9; }
+  100% { transform: translateY(-46px) scale(1); opacity: 0; }
+}
+
+/* --- Leaflet custom marker --- */
+.inova-marker {
+  background: transparent;
+  border: none;
+}
+.inova-pin {
+  width: 40px;
+  height: 40px;
+  background: #FFCA27;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  border: 3px solid #4E140D;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pinPulse 2.4s ease-in-out infinite;
+}
+.inova-pin i {
+  transform: rotate(45deg);
+  color: #4E140D;
+  font-size: 15px;
+}
+@keyframes pinPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,202,39,0.5), 0 4px 14px rgba(0,0,0,0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(255,202,39,0), 0 4px 14px rgba(0,0,0,0.4); }
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.leaflet-popup-content { margin: 12px 14px; }
+.leaflet-popup-content strong {
+  display: block;
+  color: #4E140D;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+.leaflet-popup-content span {
+  font-size: 0.75rem;
+  color: #6b5a58;
+}
+.leaflet-control-zoom a {
+  color: #4E140D !important;
+  font-family: 'Inter', sans-serif !important;
+}
+.leaflet-control-zoom a:hover { background: #FFCA27 !important; }
+
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact-grid {
+  display: grid; gap: 2rem;
+  margin-top: 2.5rem;
+}
+@media (min-width: 768px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+
+.contact-info h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 1.3rem;
+  text-transform: uppercase; color: #4E140D;
+  margin-bottom: 1rem;
+}
+.contact-item {
+  display: flex; align-items: flex-start; gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid #f5f0ee;
+}
+.contact-item:last-of-type { border-bottom: none; }
+.contact-item-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: rgba(78,20,13,0.06); color: #4E140D;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 0.95rem;
+}
+.contact-item-text { font-size: 0.9rem; line-height: 1.5; color: #6b5a58; }
+.contact-item-text strong { color: #3d2a28; }
+
+/* Form */
+.contact-form-wrap { display: flex; flex-direction: column; gap: 1rem; }
+.contact-form { display: flex; flex-direction: column; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+.form-group label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600; font-size: 0.82rem;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  color: #4E140D;
+}
+.form-group label .required { color: #FFCA27; }
+.form-group input,
+.form-group textarea {
+  padding: 0.8rem 1rem;
+  border: 1.5px solid #e2ddd9;
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.92rem;
+  color: #3d2a28;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  background: #fff;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #4E140D;
+  box-shadow: 0 0 0 3px rgba(78,20,13,0.08);
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: #b5a8a5; }
+.form-group textarea { resize: vertical; min-height: 100px; }
+
+/* Form validation states */
+.form-group.error input,
+.form-group.error textarea {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220,38,38,0.08);
+}
+.form-group .field-error {
+  font-size: 0.75rem;
+  color: #dc2626;
+  display: none;
+  margin-top: 0.15rem;
+  font-weight: 500;
+}
+.form-group.error .field-error { display: block; }
+
+.form-alert {
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  display: none;
+}
+.form-alert.error {
+  display: block;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+}
+.form-alert.success {
+  display: block;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #16a34a;
+}
+
+.form-row { display: grid; gap: 1rem; }
+@media (min-width: 640px) { .form-row { grid-template-columns: 1fr 1fr; } }
+
+/* CTA Final */
+.cta-final {
+  text-align: center;
+  padding: 3.5rem 2rem;
+  background: linear-gradient(165deg, #4E140D 0%, #6B1C14 100%);
+  border-radius: 20px;
+  position: relative; overflow: hidden;
+  margin-top: 2rem;
+}
+.cta-bg-img-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.cta-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.3;
+  filter: brightness(1.08) saturate(1.08);
+  transition: opacity 0.3s ease, filter 0.3s ease, transform 0.6s ease;
+  transform: scale(1.03);
+}
+.cta-final:hover .cta-bg-img {
+  opacity: 0.42;
+  filter: brightness(1.18) saturate(1.15);
+  transform: scale(1.06);
+}
+.cta-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(78,20,13,0.85) 0%, rgba(78,20,13,0.3) 70%);
+  pointer-events: none;
+}
+.cta-final::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(255,202,39,0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+.cta-final h3,
+.cta-final p,
+.cta-final a {
+  position: relative; z-index: 2;
+}
+.cta-final h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.4rem);
+  text-transform: uppercase; color: #fff;
+  position: relative; z-index: 2;
+  margin-bottom: 0.75rem;
+  text-shadow: 0 2px 18px rgba(78,20,13,0.6);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+.cta-final:hover h3 {
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(78,20,13,0.6), 0 0 30px rgba(255,202,39,0.4);
+}
+.cta-final p {
+  color: rgba(255,255,255,0.7); position: relative; z-index: 2;
+  margin-bottom: 1.5rem;
+  max-width: 500px; margin-left: auto; margin-right: auto;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+.cta-final:hover p {
+  color: rgba(255,255,255,0.88);
+  text-shadow: 0 0 16px rgba(255,202,39,0.15);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #4E140D 0%, #38110d 100%);
+  padding: 3.5rem 1.25rem 1.5rem;
+}
+/* Marca d'água gigante do símbolo no footer */
+.footer::before {
+  content: '';
+  position: absolute;
+  right: -90px;
+  top: -90px;
+  width: 300px;
+  height: 300px;
+  background: url('Imagens/PrincipalSimbolo.png') center / contain no-repeat;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 0;
+  animation: footerWatermark 12s ease-in-out infinite;
+}
+@keyframes footerWatermark {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.035; }
+  50% { transform: translateY(-10px) rotate(3deg); opacity: 0.06; }
+}
+.footer-grid {
+  position: relative;
+  z-index: 1;
+  display: grid; gap: 2.5rem;
+  max-width: 1200px; margin: 0 auto;
+}
+@media (min-width: 640px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+
+.footer-brand-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.footer-brand-symbol {
+  width: 30px;
+  height: 30px;
+  display: block;
+  flex-shrink: 0;
+  padding: 4px;
+  border-radius: 50%;
+  background: rgba(255,202,39,0.12);
+  border: 1px solid rgba(255,202,39,0.35);
+  box-shadow: 0 0 10px rgba(255,202,39,0.12);
+  animation: footerSealGlow 5s ease-in-out infinite;
+}
+@keyframes footerSealGlow {
+  0%, 100% { box-shadow: 0 0 8px rgba(255,202,39,0.1); }
+  50% { box-shadow: 0 0 16px rgba(255,202,39,0.3); }
+}
+.footer-logo-img {
+  height: 30px;
+  width: auto;
+  display: block;
+  border-radius: 3px;
+  opacity: 0.95;
+  margin-bottom: 0;
+}
+.footer-brand p {
+  font-size: 0.85rem; color: rgba(255,255,255,0.45);
+  line-height: 1.7; max-width: 300px; margin-top: 0.75rem;
+}
+
+.footer-col h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 0.85rem;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: #FFCA27; margin-bottom: 1rem;
+}
+.footer-col a {
+  display: block; font-size: 0.85rem; color: rgba(255,255,255,0.45);
+  text-decoration: none; padding: 0.3rem 0;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: #FFCA27; }
+
+.footer-bottom {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px; margin: 2.5rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 1rem;
+}
+.footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+.footer-social { display: flex; gap: 0.75rem; }
+.footer-social a {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.4);
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; font-size: 0.9rem;
+  transition: all 0.25s;
+}
+.footer-social a:hover { background: #FFCA27; color: #4E140D; }
+
+/* ============================================================
+   FLOATING BUTTONS — conjunto unificado (WhatsApp + Voltar ao topo)
+   ============================================================ */
+.back-to-top,
+.whatsapp-float {
+  position: fixed; right: 1.25rem; z-index: 900;
+  width: 52px; height: 52px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255,202,39,0.3);
+  background: linear-gradient(160deg, #6B1C14 0%, #4E140D 100%);
+  box-shadow: 0 4px 15px rgba(78,20,13,0.45);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+.back-to-top {
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  color: #FFCA27; cursor: pointer;
+  opacity: 0; visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.3s ease, visibility 0.3s ease,
+              transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+.back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.whatsapp-float {
+  bottom: calc(1.25rem + 52px + 0.85rem + env(safe-area-inset-bottom, 0px));
+  color: #fff; text-decoration: none; font-size: 1.5rem;
+}
+
+.back-to-top-symbol {
+  width: 22px;
+  height: 22px;
+  display: block;
+  filter: drop-shadow(0 0 5px rgba(255,202,39,0.45));
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Hover unificado: elevação + borda amarela + brilho */
+.back-to-top:hover,
+.whatsapp-float:hover {
+  transform: translateY(-3px);
+  border-color: #FFCA27;
+  box-shadow: 0 8px 22px rgba(255,202,39,0.35), 0 0 0 3px rgba(255,202,39,0.08);
+}
+.whatsapp-float:hover { color: #FFCA27; }
+.back-to-top:hover .back-to-top-symbol {
+  transform: rotate(6deg) scale(1.08);
+  filter: drop-shadow(0 0 8px rgba(255,202,39,0.7));
+}
+
+@media (max-width: 640px) {
+  .back-to-top,
+  .whatsapp-float { width: 46px; height: 46px; right: 1rem; }
+  .back-to-top {
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  }
+  .whatsapp-float {
+    bottom: calc(1rem + 46px + 0.75rem + env(safe-area-inset-bottom, 0px));
+    font-size: 1.3rem;
+  }
+  .back-to-top-symbol { width: 20px; height: 20px; }
+}
+
+/* ============================================================
+   REVEAL ANIMATIONS
+   ============================================================ */
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+.reveal-left {
+  opacity: 0; transform: translateX(-30px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+.reveal-right {
+  opacity: 0; transform: translateX(30px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+.reveal-scale {
+  opacity: 0; transform: scale(0.93);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+/* ============================================================
+   PREFERS REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .reveal-left, .reveal-right, .reveal-scale {
+    opacity: 1; transform: none; transition: none;
+  }
+  .hero-cover-panel { opacity: 1; transform: none; transition: none; }
+  .hero-stat-item { opacity: 1; transform: none; transition: none; }
+  .service-card::before, .service-card, .service-card:hover { transition: none; }
+  .hero-road-line { animation: none; }
+  .inova-pin { animation: none; }
+  .base-map-card, .location-panel, .location-block, .base-map-card-head, .location-route-btn,
+  .back-to-top, .whatsapp-float { transition: none; }
+  .hero-bg-img, .fleet-card-bg-img, .cta-bg-img, .logo-img, .logo-seal-img { transition: none; }
+  .fleet-card-icon, .fleet-card-img-overlay, .fleet-feature { transition: none; }
+  .fleet-card.reveal, .fleet-card.reveal.visible { opacity: 1; transform: none; transition: none; }
+  .mobile-menu .mobile-menu-links .nav-link,
+  .mobile-menu .btn-header-cta,
+  .mobile-menu .mobile-menu-contact {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .mobile-menu { transition: none; visibility: hidden; }
+  .mobile-menu.open { visibility: visible; }
+  .hero-lane { animation: none !important; }
+  .brand-panel-symbol, .brand-panel::before, .brand-particles span { animation: none; }
+  .logo-seal-img, .back-to-top-symbol, .hero-symbol-mark, .footer-brand-symbol { animation: none; }
+  /* Fade de cor/text-shadow/filter não é movimento — mantido para legibilidade */
+  .hero h1, .hero-text, .fleet-card h3, .fleet-card p, .cta-final h3, .cta-final p { transition: color 0.3s ease, text-shadow 0.3s ease, filter 0.3s ease; }
+}
+
+/* Counter prefix/suffix smaller sizing */
+.counter-prefix,
+.counter-suffix {
+  font-size: 0.65em;
+  opacity: 0.8;
+  display: inline-block;
+}
+
+/* ============================================================
+   STAT CARDS — completely redesigned as individual cards
+   ============================================================ */
+.hero-stat-bar {
+  padding: 1.5rem 0 2.5rem;
+  background: rgba(78,20,13,0.03);
+}
+.hero-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.hero-stat-item {
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 14px;
+  padding: 1.75rem 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 130px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(78,20,13,0.04);
+}
+.hero-stat-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #FFCA27;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.hero-stat-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(78,20,13,0.1);
+  border-color: transparent;
+}
+.hero-stat-item:hover::before {
+  transform: scaleX(1);
+}
+.hero-stat-value {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: #4E140D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  margin-bottom: 0.35rem;
+}
+.hero-stat-label {
+  font-size: 0.8rem;
+  color: #6b5a58;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* Entry animation for stat cards */
+.hero-stat-item {
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.4s ease;
+}
+.hero-stat-item.stat-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (max-width: 768px) {
+  .hero-stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  .hero-stat-item {
+    padding: 1.25rem 0.8rem;
+    min-height: 110px;
+  }
+  .hero-stat-value {
+    font-size: 2rem;
+  }
+  .hero-stat-label {
+    font-size: 0.7rem;
+  }
+}
+@media (max-width: 480px) {
+  .hero-stat-grid {
+    gap: 0.6rem;
+  }
+  .hero-stat-item {
+    padding: 1rem 0.6rem;
+    min-height: 95px;
+  }
+  .hero-stat-value {
+    font-size: 1.7rem;
+  }
+  .hero-stat-label {
+    font-size: 0.62rem;
+  }
+}
+
+
+/* ============================================================
+   FOCUS VISIBLE
+   ============================================================ */
+*:focus-visible {
+  outline: 3px solid #FFCA27;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   SECTION DIVIDERS
+   ============================================================ */
+.section-divider {
+  height: 4px;
+  background: repeating-linear-gradient(90deg, #4E140D 0px 28px, #FFCA27 28px 32px, transparent 32px 48px);
+  opacity: 0.15;
+}
+.section-divider-alt {
+  background: repeating-linear-gradient(90deg, #FFCA27 0px 28px, #4E140D 28px 32px, transparent 32px 48px);
+  opacity: 0.1;
+}
+
+/* ============================================================
+   MOBILE EXPERIENCE (não afeta o Desktop)
+   ============================================================ */
+/* Defensivo: nunca haverá scroll horizontal acidental */
+html, body { overflow-x: clip; }
+
+@media (max-width: 640px) {
+  /* Header */
+  #header { padding: 0 1rem; }
+
+  /* Hero — reorganizada para celular */
+  .hero {
+    padding: 5.25rem 1.25rem 2rem;
+    min-height: 100svh;
+  }
+  .hero-grid { gap: 2rem; }
+  .hero-tag {
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    padding: 0.35rem 0.75rem;
+  }
+  .hero-text {
+    font-size: 1rem;
+    max-width: 100%;
+    margin-bottom: 1.75rem;
+  }
+
+  /* Ritmo das seções — mais compacto e natural (especificidade > Tailwind CDN) */
+  body .py-20 { padding-top: 3.25rem; padding-bottom: 3.25rem; }
+  .section-title { font-size: clamp(1.85rem, 8vw, 2.4rem); }
+  .section-subtitle { font-size: 0.98rem; }
+
+  /* Botões de largura total (app-like) */
+  .btn-whatsapp { width: 100%; justify-content: center; }
+  .location-route-btn { width: 100%; justify-content: center; }
+
+  /* CTA final */
+  .cta-final { padding: 2.75rem 1.4rem; border-radius: 16px; }
+
+  /* Frota & Armazém */
+  .fleet-card { padding: 1.75rem 1.4rem; }
+  .fleet-stat { padding: 1rem 0.75rem; }
+
+  /* Localização */
+  .base-map-container { height: 240px; }
+  .base-map-foot { flex-direction: column; align-items: flex-start; }
+  .base-map-stamp { font-size: 0.72rem; padding: 0.4rem 0.6rem; bottom: 10px; left: 10px; }
+  .location-panel { padding: 1.4rem 1.2rem; }
+  .brand-panel { min-height: 280px; }
+  .brand-panel-symbol { width: 88px; }
+  .hero-cover-panel { padding: 1.2rem 0.75rem; }
+
+  /* Formulário: 16px evita zoom automático do iOS */
+  .form-group input,
+  .form-group textarea { font-size: 16px; }
+
+  /* Footer */
+  .footer { padding: 3rem 1.25rem 1.5rem; }
+
+  /* Depoimentos: cards em coluna única */
+  .testimonials-grid { grid-template-columns: 1fr; }
+
+  /* Botões flutuantes já incluem env(safe-area-inset-bottom) na base e no bloco FLOATING BUTTONS */
+}
+
+@media (max-width: 480px) {
+  /* CTAs da Hero empilhados em largura total */
+  .hero-actions {
+    width: 100%;
+    gap: 0.75rem;
+  }
+  .hero-actions .btn-primary,
+  .hero-actions .btn-secondary {
+    flex: 1 1 100%;
+    justify-content: center;
+    padding: 0.9rem 1.5rem;
+  }
+
+  /* Cards da frota mais compactos */
+  .fleet-card { padding: 1.5rem 1.25rem; }
+
+  /* Painel de marca: símbolo mais compacto */
+  .brand-panel { min-height: 240px; padding: 1.5rem 1.1rem; }
+  .brand-panel-symbol { width: 72px; }
+  .brand-panel-title { font-size: 1.1rem; }
+
+  /* Selo da placa quebra em várias linhas, centralizado */
+  .signature-placa {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-tag { font-size: 0.6rem; letter-spacing: 0.08em; }
+  .hero h1 { font-size: clamp(2.2rem, 11vw, 2.6rem); }
+  .hero-cover-seal { font-size: 0.58rem; }
+}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.testimonial-strip {
+  background: #4E140D; position: relative; overflow: hidden;
+}
+.testimonials-grid {
+  display: grid; gap: 1.25rem; margin-top: 2.5rem;
+}
+@media (min-width: 640px) { .testimonials-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .testimonials-grid { grid-template-columns: repeat(3, 1fr); } }
+.testimonial-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,202,39,0.12);
+  border-radius: 14px;
+  padding: 1.5rem;
+  display: flex; flex-direction: column; gap: 0.9rem;
+  transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,202,39,0.35);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+}
+.testimonial-stars { color: #FFCA27; font-size: 0.8rem; letter-spacing: 0.18em; }
+.testimonial-card blockquote {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem; line-height: 1.6;
+  color: rgba(255,255,255,0.85); font-style: italic;
+}
+.testimonial-card cite {
+  font-style: normal; font-size: 0.8rem;
+  color: #FFCA27; font-weight: 600; margin-top: auto;
+}
+
+/* ============================================================
+   LGPD — checkbox + modal de Política de Privacidade
+   ============================================================ */
+.lgpd-group { margin-top: 0.25rem; }
+.lgpd-row {
+  display: flex; align-items: flex-start; gap: 0.35rem; flex-wrap: wrap;
+}
+.lgpd-check {
+  display: flex; align-items: flex-start; gap: 0.6rem;
+  font-size: 0.82rem; color: #5a4a48; line-height: 1.5; cursor: pointer;
+}
+.lgpd-check input[type="checkbox"] {
+  width: 1.1rem; height: 1.1rem; margin-top: 0.15rem; flex-shrink: 0;
+  accent-color: #4E140D; cursor: pointer;
+}
+.privacy-inline {
+  background: none; border: none; padding: 0;
+  font-size: inherit; color: #4E140D; font-weight: 600;
+  text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+  line-height: 1.5;
+}
+.privacy-inline:hover { color: #6B1C14; }
+.form-privacy-note {
+  margin-top: 0.75rem; font-size: 0.72rem; color: #9a8a88; text-align: center;
+}
+
+.privacy-modal {
+  position: fixed; inset: 0; z-index: 2000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.25rem;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.privacy-modal.open { opacity: 1; visibility: visible; }
+.privacy-modal-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(30,10,7,0.65); backdrop-filter: blur(3px);
+}
+.privacy-modal-card {
+  position: relative; z-index: 1;
+  background: #fff; border-radius: 16px;
+  max-width: 640px; width: 100%; max-height: 82vh; overflow-y: auto;
+  padding: 2rem 1.75rem;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+  transform: translateY(16px);
+  transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+}
+.privacy-modal.open .privacy-modal-card { transform: translateY(0); }
+.privacy-modal-card h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800; font-size: 1.5rem;
+  text-transform: uppercase; letter-spacing: 0.02em;
+  color: #4E140D; margin-bottom: 1rem;
+}
+.privacy-modal-body { font-size: 0.88rem; line-height: 1.65; color: #5a4a48; }
+.privacy-modal-body h4 {
+  color: #4E140D; font-weight: 700; font-size: 0.92rem;
+  margin: 1.1rem 0 0.35rem;
+}
+.privacy-modal-body p { margin-bottom: 0.5rem; }
+.privacy-modal-close {
+  position: absolute; top: 0.9rem; right: 1rem;
+  background: none; border: none; font-size: 1.5rem; line-height: 1;
+  color: #9a8a88; cursor: pointer; transition: color 0.2s;
+  padding: 0.25rem;
+}
+.privacy-modal-close:hover { color: #4E140D; }
+
+/* ============================================================
+   FOOTER — credenciais e legal
+   ============================================================ */
+.footer-cnpj {
+  font-size: 0.78rem; color: rgba(255,255,255,0.5);
+  margin-top: 0.75rem; letter-spacing: 0.02em;
+}
+.footer-cred {
+  display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem;
+}
+.footer-cred span {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 0.68rem; color: rgba(255,255,255,0.55);
+  border: 1px solid rgba(255,202,39,0.18);
+  background: rgba(255,202,39,0.05);
+  padding: 0.25rem 0.6rem; border-radius: 20px;
+}
+.footer-cred i { color: #FFCA27; font-size: 0.65rem; }
+.footer-legal { display: flex; align-items: center; }
+.privacy-link-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 0.78rem; color: rgba(255,255,255,0.45);
+  text-decoration: underline; text-underline-offset: 2px;
+  padding: 0.2rem 0; transition: color 0.2s;
+}
+.privacy-link-btn:hover { color: #FFCA27; }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TransportOrganization",
+      "@id": "https://www.inovarsul.com.br/#organization",
+      "name": "InovarSul Transportes e Armazenagem",
+      "description": "Fretes, transporte dedicado e armazenagem no Sul e Sudeste do Brasil. Frota própria, rastreamento 24h e centros de distribuição em Imbituba/SC e Osasco/SP.",
+      "url": "https://www.inovarsul.com.br",
+      "logo": "https://www.inovarsul.com.br/Imagens/Logo_p001.webp",
+      "email": "gerencia@inovarsul.com.br",
+      "telephone": "+5548991952995",
+      "cnpj": "59.649.856/0001-35",
+      "address": [
+        {
+          "@type": "PostalAddress",
+          "streetAddress": "Estr. Geral do Alto Arroio, 276",
+          "addressLocality": "Imbituba",
+          "addressRegion": "SC",
+          "postalCode": "88780-000",
+          "addressCountry": "BR"
+        },
+        {
+          "@type": "PostalAddress",
+          "streetAddress": "Estrada de Ligação, 248",
+          "addressLocality": "Osasco",
+          "addressRegion": "SP",
+          "postalCode": "05280-000",
+          "addressCountry": "BR"
+        }
+      ],
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -28.162573,
+        "longitude": -48.694004
+      },
+      "areaServed": ["Santa Catarina", "Paraná", "Rio Grande do Sul", "São Paulo", "Rio de Janeiro", "Minas Gerais", "Espírito Santo"],
+      "serviceType": ["Transporte de Cargas", "Armazenagem", "Logística", "Distribuição", "Carga Fracionada", "Transporte Dedicado", "Rastreamento de Carga"]
+    },
+    {
+      "@type": "Service",
+      "name": "Transporte Rodoviário de Cargas",
+      "provider": { "@id": "https://www.inovarsul.com.br/#organization" },
+      "areaServed": ["Santa Catarina", "Paraná", "Rio Grande do Sul", "São Paulo", "Rio de Janeiro", "Minas Gerais", "Espírito Santo"],
+      "serviceType": "Transporte de Cargas, Armazenagem, Logística, Distribuição, Carga Fracionada"
+    },
+    {
+      "@type": "WebSite",
+      "url": "https://www.inovarsul.com.br",
+      "name": "InovarSul Transportes e Armazenagem",
+      "inLanguage": "pt-BR"
+    }
+  ]
+}
+</script>
+</head>
+<body class="font-body text-[#3d2a28] bg-white antialiased">
+
+<!-- ============ SKIP LINK ============ -->
+<a href="#servicos" class="skip-link">Ir para o conteúdo principal</a>
+
+<!-- ============ BACK TO TOP ============ -->
+<button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+  <img src="Imagens/PrincipalSimbolo.png" alt="" aria-hidden="true" class="back-to-top-symbol">
+</button>
+
+<!-- ============ WHATSAPP FLOAT ============ -->
+<a href="https://wa.me/5548991952995" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Fale conosco pelo WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ============ HEADER ============ -->
+<header id="header" role="banner">
+  <div class="header-inner">
+    <a href="#" class="logo" aria-label="Inovarsul — Página inicial">
+      <img src="Imagens/PrincipalSimbolo.png" alt="" aria-hidden="true" class="logo-seal-img">
+      <img src="Imagens/SecundarioTipografia.png" alt="Inovarsul" class="logo-img">
+    </a>
+
+    <nav class="nav-desktop" aria-label="Navegação principal">
+      <a href="#servicos" class="nav-link">Serviços</a>
+      <a href="#cobertura" class="nav-link">Cobertura</a>
+      <a href="#como-funciona" class="nav-link">Como Funciona</a>
+      <a href="#frota" class="nav-link">Frota & Armazém</a>
+      <a href="#localizacao" class="nav-link">Localização</a>
+      <a href="#contato" class="nav-link">Contato</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="#contato" class="btn-header-cta hidden lg:inline-flex">
+        <i class="fas fa-truck-fast"></i> Solicitar Orçamento
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Navegação mobile">
+    <div class="mobile-menu-links">
+      <a href="#servicos" class="nav-link" data-mobile><i class="fas fa-truck" aria-hidden="true"></i><span>Serviços</span></a>
+      <a href="#cobertura" class="nav-link" data-mobile><i class="fas fa-map-marked-alt" aria-hidden="true"></i><span>Cobertura</span></a>
+      <a href="#como-funciona" class="nav-link" data-mobile><i class="fas fa-list-check" aria-hidden="true"></i><span>Como Funciona</span></a>
+      <a href="#frota" class="nav-link" data-mobile><i class="fas fa-warehouse" aria-hidden="true"></i><span>Frota & Armazém</span></a>
+      <a href="#localizacao" class="nav-link" data-mobile><i class="fas fa-location-dot" aria-hidden="true"></i><span>Localização</span></a>
+      <a href="#contato" class="nav-link" data-mobile><i class="fas fa-envelope" aria-hidden="true"></i><span>Contato</span></a>
+    </div>
+
+    <a href="#contato" class="btn-header-cta" data-mobile><i class="fas fa-truck-fast" aria-hidden="true"></i> Solicitar Orçamento</a>
+
+    <div class="mobile-menu-contact">
+      <a href="https://wa.me/5548991952995" target="_blank" rel="noopener noreferrer" data-mobile>
+        <i class="fab fa-whatsapp" aria-hidden="true"></i> (48) 99195-2995
+      </a>
+      <a href="tel:+5548991952995" data-mobile>
+        <i class="fas fa-phone" aria-hidden="true"></i> Ligar para Inovarsul
+      </a>
+    </div>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="hero" class="hero" aria-label="Apresentação Inovarsul">
+  <div class="hero-pattern" aria-hidden="true"></div>
+  <!-- Decorative truck silhouette background -->
+  <div class="hero-bg-img-container" aria-hidden="true">
+    <img src="Imagens/SaidaDeCaminhao.webp" alt="" class="hero-bg-img" loading="eager" fetchpriority="high">
+    <div class="hero-bg-overlay"></div>
+  </div>
+  <!-- Animated lane lines (inovarsul_9 inspiração) -->
+  <div class="hero-lane hero-lane-1" aria-hidden="true"></div>
+  <div class="hero-lane hero-lane-2" aria-hidden="true"></div>
+  <div class="hero-road-line" aria-hidden="true"></div>
+  <img src="Imagens/PrincipalSimbolo.png" alt="" aria-hidden="true" class="hero-symbol-mark">
+
+  <div class="hero-grid">
+    <div class="reveal">
+      <p class="hero-tag">
+        BR-101 · BR-116 · BR-381 · BR-282 · BR-376
+      </p>
+
+      <h1>
+        Carga que sai no <span class="highlight">horário</span><br>
+        e chega <span class="highlight">inteira</span>.
+      </h1>
+
+      <p class="hero-text">
+        Transporte dedicado, cargas fracionadas e armazenagem para empresas que não podem parar.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contato" class="btn-primary">
+          Pedir Cotação
+          <i class="fas fa-arrow-right"></i>
+        </a>
+        <a href="#servicos" class="btn-secondary">
+          Ver Serviços
+        </a>
+      </div>
+    </div>
+
+    <!-- Painel de Cobertura Unificado (redesign completo) -->
+    <div class="hero-cover-panel reveal" style="transition-delay:0.15s">
+      <!-- Route Seal -->
+      <div class="hero-cover-seal">
+        <i class="fas fa-route"></i>
+        <span>BR-101 · SUL/SUDESTE</span>
+      </div>
+
+      <!-- Prominent Metric — principal destaque do card -->
+      <div class="hero-cover-metric">
+        <span class="hero-cover-badge" aria-hidden="true"><i class="fas fa-award"></i></span>
+        <div class="hero-cover-metric-row">
+          <span class="hero-cover-number">98,4</span>
+          <span class="hero-cover-percent">%</span>
+        </div>
+        <span class="hero-cover-metric-label">Entregas no Prazo</span>
+      </div>
+
+      <!-- State Coverage Grid — siglas -->
+      <div class="hero-cover-grid">
+        <div class="hero-cover-state" title="Santa Catarina"><span class="hero-cover-uf">SC</span></div>
+        <div class="hero-cover-state" title="Paraná"><span class="hero-cover-uf">PR</span></div>
+        <div class="hero-cover-state" title="Rio Grande do Sul"><span class="hero-cover-uf">RS</span></div>
+        <div class="hero-cover-state" title="São Paulo"><span class="hero-cover-uf">SP</span></div>
+        <div class="hero-cover-state" title="Minas Gerais"><span class="hero-cover-uf">MG</span></div>
+        <div class="hero-cover-state" title="Rio de Janeiro"><span class="hero-cover-uf">RJ</span></div>
+        <div class="hero-cover-state" title="Espírito Santo"><span class="hero-cover-uf">ES</span></div>
+      </div>
+
+      <!-- Footer Info -->
+      <div class="hero-cover-footer">
+        <i class="fas fa-check-circle"></i>
+        <span>2 bases · saída diária</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stat Bar — cards individuais com contagem animada -->
+<div class="hero-stat-bar" role="region" aria-label="Estatísticas">
+  <div class="max-w-6xl mx-auto px-5 sm:px-6">
+    <div class="hero-stat-grid">
+      <div class="hero-stat-item" style="transition-delay:0s">
+        <div class="hero-stat-value">
+          <span class="counter-prefix">+</span>
+          <span class="counter" data-target="8" data-duration="1800">0</span>
+        </div>
+        <div class="hero-stat-label">Veículos Próprios</div>
+      </div>
+      <div class="hero-stat-item" style="transition-delay:0.08s">
+        <div class="hero-stat-value">
+          <span class="counter" data-target="2" data-duration="1500">0</span>
+        </div>
+        <div class="hero-stat-label">Bases Próprias</div>
+      </div>
+      <div class="hero-stat-item" style="transition-delay:0.16s">
+        <div class="hero-stat-value">
+          <span class="counter" data-target="17" data-duration="1800">0</span>
+        </div>
+        <div class="hero-stat-label">Anos de Estrada</div>
+      </div>
+      <div class="hero-stat-item" style="transition-delay:0.24s">
+        <div class="hero-stat-value">
+          <span class="counter" data-target="98.4" data-duration="2000" data-decimals="1">0</span>
+          <span class="counter-suffix">%</span>
+        </div>
+        <div class="hero-stat-label">Entregas no Prazo</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider" aria-hidden="true"></div>
+
+<!-- ============ SERVIÇOS ============ -->
+<section id="servicos" class="py-20 lg:py-28 bg-white" aria-label="Serviços">
+  <div class="max-w-6xl mx-auto px-5 sm:px-6">
+    <div class="reveal" style="max-width: 700px;">
+      <span class="section-label">O que oferecemos</span>
+      <h2 class="section-title">Soluções Completas<br>em <span class="title-accent">Transporte</span></h2>
+      <p class="section-subtitle">Da carga fracionada à dedicada, temos a solução ideal para sua operação logística no Sul e Sudeste.</p>
+    </div>
+
+    <div class="services-grid">
+      <article class="service-card reveal" style="transition-delay:0.05s">
+        <div class="service-icon"><i class="fas fa-truck"></i></div>
+        <h3>Transporte de Cargas</h3>
+        <p>Transporte rodoviário de cargas com frota própria, cobrindo Sul e Sudeste. Coleta programada, CT-e emitido e prazo fechado.</p>
+      </article>
+
+      <article class="service-card reveal" style="transition-delay:0.1s">
+        <div class="service-icon"><i class="fas fa-warehouse"></i></div>
+        <h3>Armazenagem</h3>
+        <p>Estoque, cross-docking e picking nos nossos galpões em Imbituba/SC e Osasco/SP, com monitoramento 24h.</p>
+      </article>
+
+      <article class="service-card reveal" style="transition-delay:0.15s">
+        <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+        <h3>Logística</h3>
+        <p>Gestão completa da cadeia logística, do fornecedor ao destino final, com planejamento de rotas otimizadas.</p>
+      </article>
+
+      <article class="service-card reveal" style="transition-delay:0.2s">
+        <div class="service-icon"><i class="fas fa-route"></i></div>
+        <h3>Distribuição</h3>
+        <p>Distribuição capilar em 7 estados, com roteirização inteligente e entregas programadas.</p>
+      </article>
+
+      <article class="service-card reveal" style="transition-delay:0.25s">
+        <div class="service-icon"><i class="fas fa-boxes"></i></div>
+        <h3>Carga Fracionada</h3>
+        <p>Fretes de carga fracionada ou lotação, com coleta programada e cotação ágil.</p>
+      </article>
+
+      <article class="service-card reveal" style="transition-delay:0.3s">
+        <div class="service-icon"><i class="fas fa-satellite-dish"></i></div>
+        <h3>Rastreamento de Carga</h3>
+        <p>Rastreamento de carga 24h com aviso da equipe sobre onde sua carga está.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider section-divider-alt" aria-hidden="true"></div>
+
+<!-- ============ COBERTURA ============ -->
+<section id="cobertura" class="py-20 lg:py-28 bg-[#faf8f6]" aria-label="Cobertura">
+  <div class="max-w-6xl mx-auto px-5 sm:px-6">
+    <div class="reveal">
+      <span class="section-label">Onde atuamos</span>
+      <h2 class="section-title">Área de <span class="title-accent">Cobertura</span></h2>
+      <p class="section-subtitle">Presença estratégica nos 7 estados do Sul e Sudeste, com prazos ágeis e confiáveis a partir das bases em Imbituba/SC e Osasco/SP.</p>
+    </div>
+
+    <div class="coverage-grid">
+      <!-- SC -->
+      <article class="state-card reveal" style="transition-delay:0.05s">
+        <div class="state-header">
+          <span class="state-uf">SC</span>
+          <div>
+            <p class="state-name">Santa Catarina</p>
+            <p class="state-base">Base: Imbituba</p>
+          </div>
+        </div>
+        <div class="state-body">
+          <div class="state-city">
+            <span class="state-city-name"><i class="fas fa-location-dot text-[#4E140D] text-[0.55rem] mr-1.5"></i>Imbituba (Matriz)</span>
+            <span class="state-city-time">Base</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Florianópolis</span>
+            <span class="state-city-time">24h–48h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Tubarão</span>
+            <span class="state-city-time">24h–48h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Joinville</span>
+            <span class="state-city-time">24h–48h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Criciúma</span>
+            <span class="state-city-time">24h–48h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Blumenau</span>
+            <span class="state-city-time">24h–48h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Chapecó</span>
+            <span class="state-city-time">24h–48h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Lages</span>
+            <span class="state-city-time">24h–48h</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- PR -->
+      <article class="state-card reveal" style="transition-delay:0.1s">
+        <div class="state-header">
+          <span class="state-uf">PR</span>
+          <div>
+            <p class="state-name">Paraná</p>
+          </div>
+        </div>
+        <div class="state-body">
+          <div class="state-city">
+            <span class="state-city-name">Curitiba</span>
+            <span class="state-city-time">24h–48h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Londrina</span>
+            <span class="state-city-time">24h–48h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Maringá</span>
+            <span class="state-city-time">24h–48h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Ponta Grossa</span>
+            <span class="state-city-time">24h–48h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Cascavel</span>
+            <span class="state-city-time">24h–48h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">São José dos Pinhais</span>
+            <span class="state-city-time">24h–48h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Foz do Iguaçu</span>
+            <span class="state-city-time">24h–48h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Guarapuava</span>
+            <span class="state-city-time">24h–48h</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- RS -->
+      <article class="state-card reveal" style="transition-delay:0.15s">
+        <div class="state-header">
+          <span class="state-uf">RS</span>
+          <div>
+            <p class="state-name">Rio Grande do Sul</p>
+          </div>
+        </div>
+        <div class="state-body">
+          <div class="state-city">
+            <span class="state-city-name">Porto Alegre</span>
+            <span class="state-city-time">24h–48h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Caxias do Sul</span>
+            <span class="state-city-time">24h–48h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Pelotas</span>
+            <span class="state-city-time">24h–48h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Santa Maria</span>
+            <span class="state-city-time">24h–48h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Passo Fundo</span>
+            <span class="state-city-time">24h–48h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Novo Hamburgo</span>
+            <span class="state-city-time">24h–48h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Rio Grande</span>
+            <span class="state-city-time">24h–48h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Erechim</span>
+            <span class="state-city-time">24h–48h</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- SP -->
+      <article class="state-card reveal" style="transition-delay:0.2s">
+        <div class="state-header">
+          <span class="state-uf">SP</span>
+          <div>
+            <p class="state-name">São Paulo</p>
+          </div>
+        </div>
+        <div class="state-body">
+          <div class="state-city">
+            <span class="state-city-name">São Paulo (capital)</span>
+            <span class="state-city-time">48h–72h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Campinas</span>
+            <span class="state-city-time">48h–72h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Ribeirão Preto</span>
+            <span class="state-city-time">48h–72h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Santos</span>
+            <span class="state-city-time">48h–72h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Sorocaba</span>
+            <span class="state-city-time">48h–72h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">São José dos Campos</span>
+            <span class="state-city-time">48h–72h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Bauru</span>
+            <span class="state-city-time">48h–72h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Presidente Prudente</span>
+            <span class="state-city-time">48h–72h</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- MG -->
+      <article class="state-card reveal" style="transition-delay:0.25s">
+        <div class="state-header">
+          <span class="state-uf">MG</span>
+          <div>
+            <p class="state-name">Minas Gerais</p>
+          </div>
+        </div>
+        <div class="state-body">
+          <div class="state-city">
+            <span class="state-city-name">Belo Horizonte</span>
+            <span class="state-city-time">72h–96h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Uberlândia</span>
+            <span class="state-city-time">72h–96h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Juiz de Fora</span>
+            <span class="state-city-time">72h–96h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Contagem</span>
+            <span class="state-city-time">72h–96h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Uberaba</span>
+            <span class="state-city-time">72h–96h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Governador Valadares</span>
+            <span class="state-city-time">72h–96h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Montes Claros</span>
+            <span class="state-city-time">72h–96h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Divinópolis</span>
+            <span class="state-city-time">72h–96h</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- RJ -->
+      <article class="state-card reveal" style="transition-delay:0.3s">
+        <div class="state-header">
+          <span class="state-uf">RJ</span>
+          <div>
+            <p class="state-name">Rio de Janeiro</p>
+          </div>
+        </div>
+        <div class="state-body">
+          <div class="state-city">
+            <span class="state-city-name">Rio de Janeiro</span>
+            <span class="state-city-time">48h–72h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Duque de Caxias</span>
+            <span class="state-city-time">48h–72h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Volta Redonda</span>
+            <span class="state-city-time">48h–72h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Campos dos Goytacazes</span>
+            <span class="state-city-time">48h–72h</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ES -->
+      <article class="state-card reveal" style="transition-delay:0.35s">
+        <div class="state-header">
+          <span class="state-uf">ES</span>
+          <div>
+            <p class="state-name">Espírito Santo</p>
+          </div>
+        </div>
+        <div class="state-body">
+          <div class="state-city">
+            <span class="state-city-name">Vitória</span>
+            <span class="state-city-time">72h–96h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Serra</span>
+            <span class="state-city-time">72h–96h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Vila Velha</span>
+            <span class="state-city-time">72h–96h</span>
+          </div>
+          <div class="state-city">
+            <span class="state-city-name">Cachoeiro de Itapemirim</span>
+            <span class="state-city-time">72h–96h</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="mt-10 text-center reveal">
+      <div class="signature-placa">
+        <span class="placa-tag">BR-101</span>
+        Prazos: SC · PR · RS 24h–48h &nbsp;·&nbsp; SP · RJ 48h–72h &nbsp;·&nbsp; MG · ES 72h–96h
+        <span class="placa-highlight">⟶</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider" aria-hidden="true"></div>
+
+<!-- ============ COMO FUNCIONA ============ -->
+<section id="como-funciona" class="py-20 lg:py-28 bg-white" aria-label="Como Funciona">
+  <div class="max-w-6xl mx-auto px-5 sm:px-6">
+    <div class="text-center reveal" style="max-width: 600px; margin: 0 auto;">
+      <span class="section-label justify-center">Passo a passo</span>
+      <h2 class="section-title">Como <span class="title-accent">Funciona</span></h2>
+      <p class="section-subtitle mx-auto">Quatro passos simples para transportar sua carga com segurança e agilidade.</p>
+    </div>
+
+    <div class="steps-grid">
+      <article class="step-card reveal" style="transition-delay:0.05s">
+        <div class="step-number">01</div>
+        <h3>Cotação</h3>
+        <p>Análise rápida de rota e tipo de carga para o melhor custo-benefício, com retorno no mesmo dia útil.</p>
+      </article>
+
+      <article class="step-card reveal" style="transition-delay:0.1s">
+        <div class="step-number">02</div>
+        <h3>Coleta</h3>
+        <p>Retirada programada com conferência rigorosa e emissão de documentos.</p>
+      </article>
+
+      <article class="step-card reveal" style="transition-delay:0.15s">
+        <div class="step-number">03</div>
+        <h3>Transporte</h3>
+        <p>Monitoramento constante via satélite durante todo o percurso, com rastreamento GPS 24h.</p>
+      </article>
+
+      <article class="step-card reveal" style="transition-delay:0.2s">
+        <div class="step-number">04</div>
+        <h3>Entrega</h3>
+        <p>Finalização com canhoto digital e confirmação imediata ao cliente.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider section-divider-alt" aria-hidden="true"></div>
+
+<!-- ============ FROTA & ARMAZÉM ============ -->
+<section id="frota" class="py-20 lg:py-28 bg-[#4E140D] relative overflow-hidden" aria-label="Frota e Armazém">
+  <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23FFCA27\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+  <div class="max-w-6xl mx-auto px-5 sm:px-6 relative z-10">
+    <div class="reveal">
+      <span class="section-label">Nossa estrutura</span>
+      <h2 class="section-title section-title-light">Frota & <span class="title-accent">Armazém</span></h2>
+      <p class="section-subtitle section-subtitle-light">Infraestrutura completa para atender sua operação com excelência no Sul e Sudeste.</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="fleet-stats reveal">
+      <div class="fleet-stat">
+        <div class="fleet-stat-value">+8</div>
+        <div class="fleet-stat-label">Veículos Próprios</div>
+      </div>
+      <div class="fleet-stat">
+        <div class="fleet-stat-value">2</div>
+        <div class="fleet-stat-label">Bases Próprias</div>
+      </div>
+      <div class="fleet-stat">
+        <div class="fleet-stat-value">8.000m²</div>
+        <div class="fleet-stat-label">Área Total</div>
+      </div>
+      <div class="fleet-stat">
+        <div class="fleet-stat-value">24h</div>
+        <div class="fleet-stat-label">Monitoramento</div>
+      </div>
+    </div>
+
+    <p class="fleet-context reveal" style="transition-delay:0.15s">
+      <i class="fas fa-circle-check"></i>
+      +8 veículos próprios &middot; Frota homologada para atendimento em toda a nossa área de cobertura.
+    </p>
+
+    <div class="fleet-grid">
+      <!-- Fleet -->
+      <article class="fleet-card fleet-card-trucks reveal" style="transition-delay:0.1s">
+        <div class="fleet-card-img-container" aria-hidden="true">
+          <img src="Imagens/Caminhao.webp" alt="" class="fleet-card-bg-img" loading="lazy" decoding="async">
+          <div class="fleet-card-img-overlay"></div>
+        </div>
+        <div class="fleet-card-icon"><i class="fas fa-truck-moving"></i></div>
+        <h3>Frota Moderna</h3>
+        <p>
+          Frota própria e rede homologada, com manutenção preventiva rigorosa, rastreamento GPS 24h e seguro de carga abrangente em todas as operações.
+        </p>
+        <div class="fleet-features">
+          <span class="fleet-feature" style="transition-delay:0.05s">Rastreamento GPS</span>
+          <span class="fleet-feature" style="transition-delay:0.1s">Carga Seca</span>
+          <span class="fleet-feature" style="transition-delay:0.15s">Refrigerada</span>
+          <span class="fleet-feature" style="transition-delay:0.2s">Seguro Total</span>
+          <span class="fleet-feature" style="transition-delay:0.25s">Motoristas Treinados</span>
+        </div>
+      </article>
+
+      <!-- Warehouse -->
+      <article class="fleet-card fleet-card-warehouse reveal" style="transition-delay:0.2s">
+        <div class="fleet-card-img-container" aria-hidden="true">
+          <img src="Imagens/Galpao.webp" alt="" class="fleet-card-bg-img" loading="lazy" decoding="async">
+          <div class="fleet-card-img-overlay"></div>
+        </div>
+        <div class="fleet-card-icon"><i class="fas fa-warehouse"></i></div>
+        <h3>Centro Logístico</h3>
+        <p>
+          Estoque, cross-docking e picking nos nossos galpões em Imbituba/SC e Osasco/SP, com 8.000m² de área total e monitoramento 24h.
+        </p>
+        <div class="fleet-features">
+          <span class="fleet-feature" style="transition-delay:0.05s">8.000m²</span>
+          <span class="fleet-feature" style="transition-delay:0.1s">WMS Digital</span>
+          <span class="fleet-feature" style="transition-delay:0.15s">Monitoramento 24h</span>
+          <span class="fleet-feature" style="transition-delay:0.2s">Cross-Docking</span>
+          <span class="fleet-feature" style="transition-delay:0.25s">SC + SP</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEPOIMENTOS ============ -->
+<section id="depoimentos" class="testimonial-strip py-16 lg:py-24" aria-label="Depoimentos de clientes">
+  <div class="max-w-6xl mx-auto px-5 sm:px-6">
+    <div class="reveal" style="max-width: 640px; margin: 0 auto; text-align: center;">
+      <span class="section-label">Prova social</span>
+      <h2 class="section-title section-title-light">O que dizem <span class="title-accent">nossos clientes</span></h2>
+      <p class="section-subtitle section-subtitle-light">Empresas de todo o Sul e Sudeste confiam na Inovarsul para manter a operação em movimento.</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <article class="testimonial-card reveal" style="transition-delay:0.05s">
+        <div class="testimonial-stars" aria-label="Avaliação 5 de 5 estrelas">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <blockquote>"Trocamos três transportadoras até fechar com a Inovarsul. É a primeira vez que sabemos exatamente onde a carga está — e ela sempre chega no dia combinado."</blockquote>
+        <cite>Fernanda Lacerda &middot; Grupo Andaraí (SC)</cite>
+      </article>
+
+      <article class="testimonial-card reveal" style="transition-delay:0.1s">
+        <div class="testimonial-stars" aria-label="Avaliação 5 de 5 estrelas">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <blockquote>"A entrega chega no prazo e sem avaria. O rastreio em tempo real deu tranquilidade pro nosso time de supply chain. Parceria que dura."</blockquote>
+        <cite>Carlos Mendes &middot; Distribuidora SulMax (PR)</cite>
+      </article>
+
+      <article class="testimonial-card reveal" style="transition-delay:0.15s">
+        <div class="testimonial-stars" aria-label="Avaliação 5 de 5 estrelas">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <blockquote>"Parceria de confiança. Carga que sai de Imbituba chega em SP sem preocupação. O telefone da Inovarsul sempre atende — isso faz diferença."</blockquote>
+        <cite>Juliana Prado &middot; Mercado Sul (SP)</cite>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider" aria-hidden="true"></div>
+
+<!-- ============ LOCALIZAÇÃO ============ -->
+<section id="localizacao" class="py-20 lg:py-28 bg-white" aria-label="Localização">
+  <div class="max-w-6xl mx-auto px-5 sm:px-6">
+    <div class="reveal">
+      <span class="section-label">Onde estamos</span>
+      <h2 class="section-title">Nossa <span class="title-accent">Localização</span></h2>
+      <p class="section-subtitle">Estrategicamente localizados às margens da BR-101, principal corredor logístico do Sul e Sudeste do Brasil.</p>
+    </div>
+
+    <div class="location-layout">
+      <!-- Base maps column (Leaflet — referência codigo-gerado.html) -->
+      <div class="location-bases">
+        <article class="base-map-card reveal" style="transition-delay:0.1s">
+          <div class="base-map-card-head">
+            <span class="base-map-badge">Matriz</span>
+            <div>
+              <h3>Imbituba — SC</h3>
+              <p>Estr. Geral do Alto Arroio, 276 · Arroio · CEP 88780-000</p>
+            </div>
+          </div>
+          <div class="base-map-container">
+            <div id="leaflet-map-sc" role="region" aria-label="Mapa da matriz em Imbituba/SC"></div>
+            <div class="base-map-stamp" aria-hidden="true">
+              <i class="fas fa-location-dot"></i> Inovarsul · Matriz
+            </div>
+          </div>
+          <div class="base-map-foot">
+            <div class="base-map-address">
+              <strong>Estr. Geral do Alto Arroio, 276</strong>
+              Arroio, Imbituba — SC · CEP: 88780-000
+            </div>
+            <a href="https://www.google.com/maps/dir//Estr.+Geral+do+Alto+Arroio,+276,+Arroio,+Imbituba+-+SC" target="_blank" rel="noopener noreferrer" class="location-route-btn" aria-label="Abrir rotas no Google Maps">
+              <i class="fas fa-arrow-right"></i>
+              Traçar Rota
+            </a>
+          </div>
+        </article>
+
+        <article class="base-map-card reveal" style="transition-delay:0.18s">
+          <div class="base-map-card-head">
+            <span class="base-map-badge">Filial</span>
+            <div>
+              <h3>Osasco — SP</h3>
+              <p>Estrada de Ligação, 248 · Sol Nascente · CEP 05280-000</p>
+            </div>
+          </div>
+          <div class="base-map-container">
+            <div id="leaflet-map-sp" role="region" aria-label="Mapa da filial em Osasco/SP"></div>
+            <div class="base-map-stamp" aria-hidden="true">
+              <i class="fas fa-building"></i> Inovarsul · Filial
+            </div>
+          </div>
+          <div class="base-map-foot">
+            <div class="base-map-address">
+              <strong>Estrada de Ligação, 248</strong>
+              Sol Nascente, Osasco — SP · CEP: 05280-000
+            </div>
+            <a href="https://www.google.com/maps/dir//Estrada+de+Liga%C3%A7%C3%A3o,+248,+Sol+Nascente,+Osasco+-+SP" target="_blank" rel="noopener noreferrer" class="location-route-btn" aria-label="Abrir rotas no Google Maps">
+              <i class="fas fa-arrow-right"></i>
+              Traçar Rota
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Side column: info panel + rota visual premium -->
+      <div class="location-side">
+      <aside class="location-panel reveal" style="transition-delay:0.26s">
+        <div class="location-panel-title">
+          <div class="location-panel-icon"><i class="fas fa-map-location-dot"></i></div>
+          <h3>Localização Estratégica</h3>
+        </div>
+
+        <div class="location-block">
+          <div class="location-block-icon"><i class="fas fa-road"></i></div>
+          <div>
+            <strong>BR-101 · Corredor Logístico</strong>
+            <p>Às margens da BR-101, principal corredor que liga o Sul ao Sudeste. Fácil acesso e saída rápida para todas as rotas.</p>
+          </div>
+        </div>
+
+        <div class="location-block">
+          <div class="location-block-icon"><i class="fas fa-satellite-dish"></i></div>
+          <div>
+            <strong>Rastreamento GPS 24h</strong>
+            <p>Monitoramento em tempo real e seguro de carga abrangente em todas as operações.</p>
+          </div>
+        </div>
+
+        <div class="location-block">
+          <div class="location-block-icon"><i class="fas fa-clock"></i></div>
+          <div>
+            <strong>Atendimento</strong>
+            <p>Seg–Sex em horário comercial, com plantão 24h para emergências.</p>
+          </div>
+        </div>
+
+        <div class="location-block">
+          <div class="location-block-icon"><i class="fas fa-map-pin"></i></div>
+          <div>
+            <strong>Duas Bases Operacionais</strong>
+            <p>Matriz em Imbituba/SC e filial em Osasco/SP, cobrindo 7 estados.</p>
+          </div>
+        </div>
+
+        <div class="location-panel-divider"></div>
+
+        <p class="location-cnpj">CNPJ: 59.649.856/0001-35 · www.inovarsul.com.br</p>
+      </aside>
+
+      <!-- Marca — composição premium com o símbolo oficial -->
+      <div class="brand-panel reveal" style="transition-delay:0.32s" role="img" aria-label="Símbolo oficial da InovarSul — Transportes e Armazenagem no Sul e Sudeste">
+        <div class="brand-particles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <img src="Imagens/PrincipalSimbolo.png" alt="" aria-hidden="true" class="brand-panel-symbol">
+        <p class="brand-panel-title">InovarSul</p>
+        <p class="brand-panel-sub">Transportes &amp; Armazenagem<br>Sul e Sudeste, ponta a ponta.</p>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider section-divider-alt" aria-hidden="true"></div>
+
+<!-- ============ CONTATO ============ -->
+<section id="contato" class="py-20 lg:py-28 bg-[#faf8f6]" aria-label="Contato">
+  <div class="max-w-6xl mx-auto px-5 sm:px-6">
+    <div class="reveal" style="max-width: 600px;">
+      <span class="section-label">Fale conosco</span>
+      <h2 class="section-title">Solicite seu <span class="title-accent">Frete</span></h2>
+      <p class="section-subtitle">Preencha o formulário ou fale diretamente pelo WhatsApp. Atendimento ágil durante o horário comercial, com retorno no mesmo dia útil.</p>
+    </div>
+
+    <div class="contact-grid">
+      <!-- Form -->
+      <div class="contact-form-wrap">
+      <form class="contact-form reveal" style="transition-delay:0.1s" novalidate aria-label="Formulário de contato">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nome">Nome <span class="required">*</span></label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required autocomplete="name">
+            <span class="field-error">Campo obrigatório</span>
+          </div>
+          <div class="form-group">
+            <label for="telefone">Telefone <span class="required">*</span></label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(48) 99195-2995" required autocomplete="tel">
+            <span class="field-error">Campo obrigatório</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" placeholder="seu@email.com" autocomplete="email">
+          <span class="field-error"></span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="origem">Origem <span class="required">*</span></label>
+            <input type="text" id="origem" name="origem" placeholder="Cidade / UF" required>
+            <span class="field-error">Campo obrigatório</span>
+          </div>
+          <div class="form-group">
+            <label for="destino">Destino <span class="required">*</span></label>
+            <input type="text" id="destino" name="destino" placeholder="Cidade / UF" required>
+            <span class="field-error">Campo obrigatório</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="mensagem">Detalhes da Carga</label>
+          <textarea id="mensagem" name="mensagem" rows="3" placeholder="Tipo de carga, peso, dimensões, observações..."></textarea>
+        </div>
+
+        <div class="form-group lgpd-group">
+          <div class="lgpd-row">
+            <label class="lgpd-check">
+              <input type="checkbox" id="lgpd" name="lgpd" aria-describedby="lgpdError">
+              <span>Li e aceito a</span>
+            </label>
+            <button type="button" class="privacy-inline" id="privacyLinkForm" data-privacy-open>Política de Privacidade</button>
+          </div>
+          <span class="field-error" id="lgpdError">É necessário aceitar a Política de Privacidade.</span>
+        </div>
+
+        <div class="form-alert" id="formAlert" role="alert"></div>
+
+        <button type="submit" class="btn-primary w-full justify-center mt-2">
+          <i class="fas fa-paper-plane"></i>
+          Solicitar Cotação
+        </button>
+      </form>
+
+      <p class="form-privacy-note">
+        Ao enviar, você concorda com a nossa
+        <button type="button" class="privacy-inline" data-privacy-open>Política de Privacidade</button>.
+      </p>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="flex flex-col justify-between reveal" style="transition-delay:0.2s">
+        <div>
+          <h3>Informações de Contato</h3>
+
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fab fa-whatsapp"></i></div>
+            <div class="contact-item-text">
+              <strong>WhatsApp</strong><br>
+              (48) 99195-2995<br>
+              <small class="text-[#9a8a88]">Retorno no mesmo dia útil</small>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-item-text">
+              <strong>E-mail</strong><br>
+              gerencia@inovarsul.com.br<br>
+              <small class="text-[#9a8a88]">Rastreamento GPS 24h</small>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-headset"></i></div>
+            <div class="contact-item-text">
+              <strong>Atendimento</strong><br>
+              Seg–Sex, horário comercial<br>
+              <small class="text-[#9a8a88]">Plantão 24h para emergências</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Signature element -->
+        <div class="mt-8 p-5 bg-white rounded-xl border border-[#f0f0f0]">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-[#FFCA27] flex items-center justify-center">
+              <i class="fas fa-truck text-[#4E140D]"></i>
+            </div>
+            <div>
+              <span class="signature-placa">
+                <span class="placa-tag">BR-101</span>
+                SUL/SUDESTE
+                <span class="placa-highlight">⟶</span>
+              </span>
+              <p class="text-xs text-[#9a8a88] mt-1">Sul & Sudeste, ponta a ponta.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Final -->
+    <div class="cta-final reveal">
+      <div class="cta-bg-img-container" aria-hidden="true">
+        <img src="Imagens/SaidaDeCaminhao.webp" alt="" class="cta-bg-img" loading="lazy" decoding="async">
+        <div class="cta-bg-overlay"></div>
+      </div>
+      <h3>Pronto para transportar sua carga?</h3>
+      <p>Solicite sua cotação agora e descubra por que a Inovarsul é a transportadora de confiança de centenas de empresas no Sul e Sudeste.</p>
+      <a href="https://wa.me/5548991952995" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+        <i class="fab fa-whatsapp"></i>
+        Fale Conosco pelo WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-brand-head">
+        <img src="Imagens/PrincipalSimbolo.png" alt="" aria-hidden="true" class="footer-brand-symbol">
+        <img src="Imagens/SecundarioTipografia.png" alt="Inovarsul" class="footer-logo-img">
+      </div>
+      <p>Logística inteligente e transporte rodoviário de alta performance. Matriz em Imbituba/SC e filial em Osasco/SP, conectando o Sul ao Sudeste com frota própria e rastreamento 24h.</p>
+      <p class="footer-cnpj">CNPJ: 59.649.856/0001-35 &middot; RNTRC Ativo</p>
+      <div class="footer-cred" aria-label="Credenciais da empresa">
+        <span><i class="fas fa-file-invoice"></i> Emissão de CT-e</span>
+        <span><i class="fas fa-file-signature"></i> Emissão de MDF-e</span>
+        <span><i class="fas fa-shield-halved"></i> Seguro RCTR-C</span>
+        <span><i class="fas fa-shield"></i> Seguro RCF-DC</span>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navegação</h4>
+      <a href="#servicos">Serviços</a>
+      <a href="#cobertura">Cobertura</a>
+      <a href="#como-funciona">Como Funciona</a>
+      <a href="#frota">Frota & Armazém</a>
+      <a href="#localizacao">Localização</a>
+      <a href="#contato">Contato</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Serviços</h4>
+      <a href="#servicos">Transporte de Cargas</a>
+      <a href="#servicos">Armazenagem</a>
+      <a href="#servicos">Logística</a>
+      <a href="#servicos">Distribuição</a>
+      <a href="#servicos">Carga Fracionada</a>
+      <a href="#servicos">Rastreamento de Carga</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <a href="https://wa.me/5548991952995" target="_blank">WhatsApp</a>
+      <a href="mailto:gerencia@inovarsul.com.br">E-mail</a>
+      <p style="font-size:0.85rem;color:rgba(255,255,255,0.45);padding:0.3rem 0;">
+        Matriz — Imbituba/SC<br>
+        Estr. Geral do Alto Arroio, 276<br>
+        CEP: 88780-000
+      </p>
+      <p style="font-size:0.85rem;color:rgba(255,255,255,0.45);padding:0.3rem 0;">
+        Filial — Osasco/SP<br>
+        Estrada de Ligação, 248<br>
+        CEP: 05280-000
+      </p>
+      <p style="font-size:0.75rem;color:rgba(255,255,255,0.35);padding:0.3rem 0;">CNPJ: 59.649.856/0001-35</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; <span id="footerYear">2026</span> InovarSul Transportes e Armazenagem &middot; Todos os direitos reservados &middot; www.inovarsul.com.br</p>
+    <div class="footer-legal">
+      <button type="button" class="privacy-link-btn" id="privacyLinkFooter" data-privacy-open>Política de Privacidade</button>
+    </div>
+    <div class="footer-social">
+      <a href="#" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MODAL POLÍTICA DE PRIVACIDADE (LGPD) ============ -->
+<div class="privacy-modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle" aria-hidden="true">
+  <div class="privacy-modal-backdrop" id="privacyBackdrop"></div>
+  <div class="privacy-modal-card">
+    <button type="button" class="privacy-modal-close" id="privacyModalClose" aria-label="Fechar Política de Privacidade">&times;</button>
+    <h3 id="privacyModalTitle">Política de Privacidade</h3>
+    <div class="privacy-modal-body">
+      <p>A <strong>InovarSul Transportes e Armazenagem</strong> (CNPJ 59.649.856/0001-35), com matriz em Imbituba/SC e filial em Osasco/SP, está comprometida com a proteção dos seus dados pessoais, em conformidade com a <strong>Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018)</strong>.</p>
+      <h4>1. Quais dados coletamos</h4>
+      <p>Coletamos apenas as informações fornecidas voluntariamente por você no formulário de contato e cotação: nome, telefone, e-mail, cidade de origem e destino e detalhes da carga.</p>
+      <h4>2. Para que usamos seus dados</h4>
+      <p>Seus dados são utilizados exclusivamente para responder à sua solicitação de cotação, prestar atendimento comercial e executar os serviços contratados de transporte e armazenagem.</p>
+      <h4>3. Compartilhamento</h4>
+      <p>Não vendemos, alugamos ou compartilhamos seus dados com terceiros, exceto quando necessário para a execução do serviço (como transportadores homologados) ou por obrigação legal.</p>
+      <h4>4. Armazenamento e segurança</h4>
+      <p>Adotamos medidas técnicas e organizacionais adequadas para proteger seus dados contra acessos não autorizados, perda ou uso indevido, durante o período necessário às finalidades descritas.</p>
+      <h4>5. Seus direitos</h4>
+      <p>Nos termos da LGPD, você pode solicitar a qualquer momento o acesso, a correção, a portabilidade, a anonimização ou a exclusão dos seus dados, bem como revogar o seu consentimento.</p>
+      <h4>6. Contato</h4>
+      <p>Para exercer seus direitos ou esclarecer dúvidas, fale conosco pelo e-mail <strong>gerencia@inovarsul.com.br</strong> ou pelo telefone/WhatsApp <strong>(48) 99195-2995</strong>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ JAVASCRIPT ============ -->
+<script>
+(function() {
+  'use strict';
+
+  // ==========================================================
+  // HEADER SCROLL EFFECT
+  // ==========================================================
+  const header = document.getElementById('header');
+  let lastScroll = 0;
+
+  function handleHeaderScroll() {
+    const scrollY = window.scrollY;
+    if (scrollY > 60) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+    lastScroll = scrollY;
+  }
+
+  window.addEventListener('scroll', handleHeaderScroll, { passive: true });
+  handleHeaderScroll();
+
+  // ==========================================================
+  // MOBILE MENU
+  // ==========================================================
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileLinks = mobileMenu.querySelectorAll('[data-mobile]');
+
+  function openMobileMenu() {
+    mobileMenu.classList.add('open');
+    hamburger.classList.add('active');
+    hamburger.setAttribute('aria-expanded', 'true');
+    hamburger.setAttribute('aria-label', 'Fechar menu');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMobileMenu() {
+    mobileMenu.classList.remove('open');
+    hamburger.classList.remove('active');
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.setAttribute('aria-label', 'Abrir menu');
+    document.body.style.overflow = '';
+  }
+
+  hamburger.addEventListener('click', function() {
+    if (mobileMenu.classList.contains('open')) {
+      closeMobileMenu();
+    } else {
+      openMobileMenu();
+    }
+  });
+
+  // Close on link click
+  mobileLinks.forEach(function(link) {
+    link.addEventListener('click', closeMobileMenu);
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+      closeMobileMenu();
+    }
+  });
+
+  // ==========================================================
+  // SCROLL REVEAL
+  // ==========================================================
+  const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+
+  // Check for reduced motion preference
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!prefersReducedMotion) {
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          // Apply staggered delay if present
+          const delay = entry.target.style.transitionDelay || '0s';
+          entry.target.style.transitionDelay = delay;
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealElements.forEach(function(el) {
+      observer.observe(el);
+    });
+  } else {
+    // If reduced motion, show everything immediately
+    revealElements.forEach(function(el) {
+      el.classList.add('visible');
+    });
+  }
+
+  // ==========================================================
+  // BACK TO TOP
+  // ==========================================================
+  const backToTop = document.getElementById('backToTop');
+
+  function handleBackToTop() {
+    if (window.scrollY > 400) {
+      backToTop.classList.add('visible');
+    } else {
+      backToTop.classList.remove('visible');
+    }
+  }
+
+  window.addEventListener('scroll', handleBackToTop, { passive: true });
+  handleBackToTop();
+
+  backToTop.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ==========================================================
+  // SMOOTH SCROLL FOR ANCHOR LINKS
+  // ==========================================================
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+      const target = document.querySelector(targetId);
+      if (target) {
+        e.preventDefault();
+        const headerHeight = header.offsetHeight;
+        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 16;
+        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ==========================================================
+  // FORM HANDLING
+  // ==========================================================
+  const form = document.querySelector('.contact-form');
+  const formAlert = document.getElementById('formAlert');
+
+  function clearFieldErrors() {
+    form.querySelectorAll('.form-group.error').forEach(function(g) {
+      g.classList.remove('error');
+    });
+  }
+
+  function showFieldError(fieldId, message) {
+    var group = document.getElementById(fieldId).closest('.form-group');
+    if (group) {
+      group.classList.add('error');
+      var err = group.querySelector('.field-error');
+      if (err && message) err.textContent = message;
+    }
+  }
+
+  function setFormAlert(message, type) {
+    formAlert.textContent = message;
+    formAlert.className = 'form-alert ' + type;
+  }
+
+  if (form) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      clearFieldErrors();
+      formAlert.className = 'form-alert';
+
+      var nome = document.getElementById('nome').value.trim();
+      var telefone = document.getElementById('telefone').value.trim();
+      var email = document.getElementById('email').value.trim();
+      var origem = document.getElementById('origem').value.trim();
+      var destino = document.getElementById('destino').value.trim();
+      var lgpd = document.getElementById('lgpd');
+      var hasError = false;
+      var firstErrorId = null;
+
+      function markError(fieldId, message) {
+        showFieldError(fieldId, message);
+        if (!firstErrorId) firstErrorId = fieldId;
+        hasError = true;
+      }
+
+      if (!nome) { markError('nome', 'Informe seu nome completo.'); }
+      if (!telefone) { markError('telefone', 'Informe um telefone para contato.'); }
+      else if (!/^\(?\d{2}\)?\s?\d{4,5}-?\d{4}$/.test(telefone)) { markError('telefone', 'Informe um telefone válido, ex.: (48) 99195-2995.'); }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { markError('email', 'Informe um e-mail válido.'); }
+      if (!origem) { markError('origem', 'Informe a cidade de origem.'); }
+      if (!destino) { markError('destino', 'Informe a cidade de destino.'); }
+      if (lgpd && !lgpd.checked) { markError('lgpd', 'É necessário aceitar a Política de Privacidade.'); }
+
+      if (hasError) {
+        setFormAlert('Revise os campos destacados abaixo para continuar.', 'error');
+        if (firstErrorId) document.getElementById(firstErrorId).focus();
+        return;
+      }
+
+      var submitBtn = form.querySelector('button[type="submit"]');
+      var originalText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+      submitBtn.disabled = true;
+
+      // Simulate send
+      setTimeout(function() {
+        submitBtn.innerHTML = '<i class="fas fa-check"></i> Cotação Enviada!';
+        submitBtn.style.background = '#25D366';
+        submitBtn.style.color = '#fff';
+        setFormAlert('Recebemos sua solicitação! Retornaremos o mais breve possível, dentro do horário comercial.', 'success');
+
+        setTimeout(function() {
+          submitBtn.innerHTML = originalText;
+          submitBtn.style.background = '';
+          submitBtn.style.color = '';
+          submitBtn.disabled = false;
+          form.reset();
+          formAlert.className = 'form-alert';
+        }, 4000);
+      }, 1500);
+    });
+
+    // Clear errors on input
+    form.querySelectorAll('input, textarea').forEach(function(input) {
+      input.addEventListener('input', function() {
+        var group = this.closest('.form-group');
+        if (group) group.classList.remove('error');
+        formAlert.className = 'form-alert';
+      });
+    });
+
+    // Limpa o erro do checkbox LGPD ao marcar/desmarcar
+    var lgpdCheck = document.getElementById('lgpd');
+    if (lgpdCheck) {
+      lgpdCheck.addEventListener('change', function() {
+        var group = this.closest('.form-group');
+        if (group) group.classList.remove('error');
+        formAlert.className = 'form-alert';
+      });
+    }
+  }
+
+  // ==========================================================
+  // PRIVACY POLICY MODAL (LGPD)
+  // ==========================================================
+  var privacyModal = document.getElementById('privacyModal');
+
+  var privacyTrigger = null;
+
+  function openPrivacyModal() {
+    if (!privacyModal) return;
+    privacyTrigger = document.activeElement;
+    privacyModal.classList.add('open');
+    privacyModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (privacyClose) privacyClose.focus();
+  }
+
+  function closePrivacyModal() {
+    if (!privacyModal) return;
+    privacyModal.classList.remove('open');
+    privacyModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (privacyTrigger && privacyTrigger.focus) privacyTrigger.focus();
+  }
+
+  document.querySelectorAll('[data-privacy-open]').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      openPrivacyModal();
+    });
+  });
+
+  var privacyClose = document.getElementById('privacyModalClose');
+  var privacyBackdrop = document.getElementById('privacyBackdrop');
+  if (privacyClose) privacyClose.addEventListener('click', closePrivacyModal);
+  if (privacyBackdrop) privacyBackdrop.addEventListener('click', closePrivacyModal);
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && privacyModal && privacyModal.classList.contains('open')) {
+      closePrivacyModal();
+    }
+  });
+
+  // Ano dinâmico no rodapé
+  var footerYearEl = document.getElementById('footerYear');
+  if (footerYearEl) footerYearEl.textContent = new Date().getFullYear();
+
+
+  // ==========================================================
+  // COUNTER ANIMATION + STAT CARD ENTRY
+  // ==========================================================
+  if (!prefersReducedMotion) {
+    // Trigger entry animation for stat cards when they enter viewport
+    var statCardObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('stat-visible');
+          statCardObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.hero-stat-item').forEach(function(card) {
+      statCardObserver.observe(card);
+    });
+
+    // Counter number animation inside stat cards
+    var counterObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          var el = entry.target;
+          var target = parseFloat(el.getAttribute('data-target'), 10);
+          var decimals = parseInt(el.getAttribute('data-decimals'), 10) || 0;
+          var duration = parseInt(el.getAttribute('data-duration'), 10) || 1500;
+          var startTime = null;
+          var startValue = 0;
+
+          function format(v) {
+            return decimals > 0
+              ? v.toFixed(decimals).replace('.', ',')
+              : String(Math.round(v));
+          }
+
+          function animate(timestamp) {
+            if (!startTime) startTime = timestamp;
+            var progress = Math.min((timestamp - startTime) / duration, 1);
+            // Ease-out cubic
+            var eased = 1 - Math.pow(1 - progress, 3);
+            var current = startValue + (target - startValue) * eased;
+            el.textContent = format(current);
+
+            if (progress < 1) {
+              requestAnimationFrame(animate);
+            } else {
+              el.textContent = format(target);
+            }
+          }
+
+          requestAnimationFrame(animate);
+          // Fallback: garante o valor final mesmo com requestAnimationFrame limitado
+          setTimeout(function() {
+            el.textContent = format(target);
+          }, duration + 300);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.3, rootMargin: '0px 0px -10% 0px' });
+
+    document.querySelectorAll('.counter').forEach(function(c) {
+      counterObserver.observe(c);
+    });
+  } else {
+    // Reduced motion: exibe os valores finais imediatamente, sem animação
+    document.querySelectorAll('.counter').forEach(function(c) {
+      var target = parseFloat(c.getAttribute('data-target'), 10);
+      var decimals = parseInt(c.getAttribute('data-decimals'), 10) || 0;
+      c.textContent = decimals > 0 ? target.toFixed(decimals).replace('.', ',') : String(Math.round(target));
+    });
+  }
+
+  // ==========================================================
+  // ACTIVE NAV LINK
+  // ==========================================================
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  function updateActiveNav() {
+    const scrollY = window.scrollY + header.offsetHeight + 100;
+
+    navLinks.forEach(function(link) {
+      const targetId = link.getAttribute('href');
+      if (targetId && targetId.startsWith('#')) {
+        const section = document.querySelector(targetId);
+        if (section) {
+          const sectionTop = section.offsetTop;
+          const sectionBottom = sectionTop + section.offsetHeight;
+
+          if (scrollY >= sectionTop && scrollY < sectionBottom) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        }
+      }
+    });
+  }
+
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  updateActiveNav();
+
+  // ==========================================================
+  // LOCATION MAPS (Leaflet — referência codigo-gerado.html)
+  // ==========================================================
+  if (typeof L !== 'undefined') {
+    var inovaIcon = L.divIcon({
+      className: 'inova-marker',
+      html: '<div class="inova-pin"><i class="fas fa-truck-moving"></i></div>',
+      iconSize: [40, 40],
+      iconAnchor: [20, 40],
+      popupAnchor: [0, -38]
+    });
+
+    function initBaseMap(id, coords, title, address) {
+      var el = document.getElementById(id);
+      if (!el) return null;
+      var map = L.map(id, { zoomControl: true, scrollWheelZoom: false }).setView(coords, 16);
+      L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        attribution: '© Google'
+      }).addTo(map);
+      var marker = L.marker(coords, { icon: inovaIcon })
+        .addTo(map)
+        .bindPopup(
+          '<strong>InovarSul Transportes e Armazenagem</strong><span>' + title + '<br>' + address + '</span>',
+          { closeButton: false }
+        );
+      // Popup aberto apenas em telas maiores (evita cobrir o mapa no mobile)
+      if (window.innerWidth >= 768) {
+        marker.openPopup();
+      }
+      return map;
+    }
+
+    var mapSC = initBaseMap('leaflet-map-sc', [-28.162573, -48.694004], 'Matriz — Imbituba/SC', 'Estr. Geral do Alto Arroio, 276');
+    var mapSP = initBaseMap('leaflet-map-sp', [-23.5340, -46.7930], 'Filial — Osasco/SP', 'Estrada de Ligação, 248');
+
+    // Recalcula o tamanho quando o reveal torna os mapas visíveis e no resize
+    function refreshMaps() {
+      if (mapSC) mapSC.invalidateSize();
+      if (mapSP) mapSP.invalidateSize();
+    }
+    setTimeout(refreshMaps, 600);
+    window.addEventListener('resize', refreshMaps, { passive: true });
+
+    // Invalida também quando a seção de localização entra na viewport (reveal)
+    var locSection = document.getElementById('localizacao');
+    if (locSection && 'IntersectionObserver' in window) {
+      var locObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            refreshMaps();
+            locObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      locObserver.observe(locSection);
+    }
+  }
+
+})();
+</script>
+
+</body>
+</html>
